@@ -1,0 +1,460 @@
+// GNOME Shell rules, layered over the stylesheet built into the running Shell
+// (imported at the top of the generated file). Class names from every supported
+// release (46 - 50) appear side by side; unknown ones are simply never matched.
+
+$radius-sm: 6px;
+$radius: 8px;
+$radius-lg: 10px;
+$radius-xl: 14px;
+$pill: 999px;
+
+@mixin ring { box-shadow: inset 0 0 0 2px $ring !important; }
+
+// One interactive surface: resting, hovered, focused, pressed and checked.
+@mixin interactive($bg, $fg, $hover, $active) {
+  background-color: $bg;
+  color: $fg;
+  &:hover { background-color: $hover; color: $fg; }
+  &:focus { @include ring; background-color: $hover; color: $fg; }
+  &:focus:hover { background-color: $hover; }
+  &:active, &:active:hover, &:active:focus { background-color: $active; color: $fg; }
+  &:insensitive { background-color: $bg; color: transparentize($fg, 0.55); }
+}
+@mixin checked($bg, $fg, $hover) {
+  &:checked, &:checked:active, &:checked:focus { background-color: $bg; color: $fg; }
+  &:checked:hover, &:checked:active:hover, &:checked:focus:hover { background-color: $hover; color: $fg; }
+  &:checked:insensitive { background-color: transparentize($bg, 0.5); color: $fg; }
+}
+@mixin ghost($fg: $foreground) { @include interactive(transparent, $fg, $accent, $accent-active); }
+@mixin outline { @include interactive($input, $foreground, $accent, $accent-active); border: 1px solid $input-border; }
+@mixin primary { @include interactive($primary, $primary-foreground, $primary-hover, $primary-hover); }
+
+stage { color: $foreground; }
+
+// ------------------------------------------------------------------ panel ---
+@mixin panel-button($fg) {
+  font-weight: 500;
+  color: $fg;
+  border-radius: $radius + 3px;
+  &:hover, &:focus { box-shadow: inset 0 0 0 100px transparentize($foreground, 0.92); color: $fg; }
+  &:active, &:checked { box-shadow: inset 0 0 0 100px transparentize($foreground, 0.88); color: $fg; }
+  &:active:hover, &:checked:hover { box-shadow: inset 0 0 0 100px transparentize($foreground, 0.85); }
+  &.clock-display {
+    color: $fg;
+    .clock { border-radius: $radius + 3px; }
+    &:hover .clock, &:focus .clock { box-shadow: inset 0 0 0 100px transparentize($foreground, 0.92); }
+    &:active .clock, &:checked .clock { box-shadow: inset 0 0 0 100px transparentize($foreground, 0.88); }
+  }
+  &#panelActivities .workspace-dot { background-color: $fg; }
+}
+
+#panel {
+  background-color: $background;
+  font-weight: 500;
+  box-shadow: inset 0 -1px 0 0 $border;
+  .panel-button { @include panel-button($foreground); }
+  &:overview {
+    background-color: transparent;
+    box-shadow: none;
+    .panel-button { @include panel-button($foreground); }
+  }
+  .privacy-indicator { color: $warning; }
+}
+@each $kind, $fill in (screen-recording: #dc2626, screen-sharing: #c2410c) {
+  #panel .panel-button.#{$kind}-indicator, #panel:overview .panel-button.#{$kind}-indicator {
+    color: #ffffff;
+    box-shadow: inset 0 0 0 100px $fill;
+    &:hover, &:focus, &:active, &:checked { color: #ffffff; box-shadow: inset 0 0 0 100px lighten($fill, 6%); }
+  }
+}
+
+// --------------------------------------------------------- generic buttons ---
+.button, .icon-button {
+  @include interactive($secondary, $foreground, $accent-active, $accent-active);
+  @include checked($primary, $primary-foreground, $primary-hover);
+  font-weight: 500;
+  &.flat { @include ghost; }
+  &.default { @include primary; }
+}
+.button { border-radius: $radius; }
+
+.modal-dialog-linked-button, .modal-dialog .modal-dialog-linked-button {
+  @include interactive($secondary, $foreground, $accent-active, $accent-active);
+  font-weight: 500 !important;
+  &:default { @include primary; }
+}
+.modal-dialog .modal-dialog-button-box .modal-dialog-button {
+  @include outline;
+  border-radius: $radius;
+  font-weight: 500;
+  &:default { @include primary; border-color: $primary; }
+}
+.notification-button, .message .notification-button {
+  @include interactive($secondary, $foreground, $accent-active, $accent-active);
+  font-weight: 500 !important;
+}
+
+// ----------------------------------------------------------------- inputs ---
+StEntry, .search-entry, .run-dialog-entry, .app-folder-dialog .folder-name-container .folder-name-entry {
+  background-color: $input;
+  color: $foreground;
+  border: 1px solid $input-border;
+  border-radius: $radius;
+  selection-background-color: $primary;
+  selected-color: $primary-foreground;
+  &:hover { background-color: $input; color: $foreground; border-color: $ring; }
+  &:focus { @include ring; background-color: $input; color: $foreground; }
+  &:insensitive { background-color: $muted; color: $muted-foreground; }
+  StLabel.hint-text { color: $muted-foreground; }
+  StIcon { color: $muted-foreground; }
+}
+
+.toggle-switch {
+  // 46 draws the whole switch from an image, 47+ from this box plus .handle.
+  background-image: url("assets/switch-off.svg");
+  background-size: contain;
+  background-color: transparent;
+  width: 46px;
+  height: 26px;
+  color: $foreground;
+  &:hover { background-color: transparent; }
+  &:checked, &:checked:hover {
+    background-image: url("assets/switch-on.svg");
+    background-color: transparent;
+    color: $primary-foreground;
+  }
+  .handle, &:hover .handle, &:checked .handle, &:checked:hover .handle { background-color: transparent; box-shadow: none; }
+}
+
+.check-box {
+  StBin { width: 24px; height: 24px; padding: 0; background-size: contain; background-image: url("assets/checkbox-off.svg"); }
+  &:focus StBin { background-image: url("assets/checkbox-off-focused.svg"); box-shadow: none; }
+  &:checked StBin { background-image: url("assets/checkbox-on.svg"); }
+  &:focus:checked StBin { background-image: url("assets/checkbox-on-focused.svg"); }
+  StIcon, &:hover StIcon, &:active StIcon, &:checked StIcon, &:checked:hover StIcon, &:checked:active StIcon {
+    color: transparent;
+    background-color: transparent;
+    border-color: transparent;
+  }
+}
+
+.slider, .slider:hover {
+  color: if($mode == dark, #fafafa, $primary);
+  -barlevel-height: 6px;
+  -barlevel-background-color: if($mode == dark, #333333, #e5e5e5);
+  -barlevel-active-background-color: $primary;
+  -barlevel-overdrive-color: $destructive;
+  -slider-handle-radius: 8px;
+  -slider-handle-border-color: $border-raised;
+}
+.quick-slider .slider-bin {
+  border-radius: $radius;
+  &:focus, &:focus:hover { @include ring; background-color: transparent; }
+}
+
+StScrollBar StButton#vhandle, StScrollBar StButton#hhandle, StScrollBar StButton.vhandle, StScrollBar StButton.hhandle {
+  background-color: if($mode == dark, #4a4a4a, #cfcfcf);
+  &:hover { background-color: if($mode == dark, #636363, #b0b0b0); }
+  &:active { background-color: $ring; }
+}
+.shell-link { color: $foreground; &:hover { color: $muted-foreground; } }
+
+// ------------------------------------------------------------------ menus ---
+.popup-menu { color: $foreground; }
+.popup-menu-content, .candidate-popup-content {
+  background-color: $popover;
+  color: $foreground;
+  border: 1px solid $border-raised;
+  border-radius: $radius-lg;
+  padding: 5px;
+  box-shadow: 0 4px 12px 0 $shadow;
+}
+.popup-menu-item {
+  @include interactive(transparent, $foreground, $accent, $accent-active);
+  border-radius: $radius-sm;
+  &:focus, &:focus:hover { box-shadow: none !important; }
+  &:checked, &:checked:hover, &:checked:active { background-color: $accent; color: $foreground; border-radius: $radius-sm $radius-sm 0 0 !important; }
+}
+.popup-inactive-menu-item { color: $foreground; &:insensitive { color: $muted-foreground; } }
+.popup-sub-menu {
+  background-color: if($mode == dark, #1c1c1c, #fafafa);
+  border-radius: 0 0 $radius-sm $radius-sm;
+  .popup-menu-item, .popup-menu-item:last-child, .popup-menu-section:last-child .popup-menu-item:last-child { border-radius: $radius-sm; }
+  .popup-menu-item:hover, .popup-menu-item:focus { background-color: $accent; }
+  .popup-menu-item:active { background-color: $accent-active; }
+}
+.popup-separator-menu-item .popup-separator-menu-item-separator,
+.popup-sub-menu .popup-separator-menu-item .popup-separator-menu-item-separator { background-color: $border-raised; }
+
+// --------------------------------------------------------- quick settings ---
+.quick-settings { border-radius: $radius-xl; padding: 14px; }
+
+.quick-toggle, .quick-menu-toggle, .quick-toggle-has-menu { border-radius: $radius; }
+.quick-toggle {
+  @include interactive($secondary, $foreground, $accent-active, $accent-active);
+  @include checked($primary, $primary-foreground, $primary-hover);
+  font-weight: 500;
+  .quick-toggle-title { font-weight: 500; }
+}
+.quick-menu-toggle, .quick-toggle-has-menu {
+  .quick-toggle:ltr { border-radius: $radius 0 0 $radius; }
+  .quick-toggle:rtl { border-radius: 0 $radius $radius 0; }
+  .quick-toggle:ltr:last-child, .quick-toggle:rtl:last-child { border-radius: $radius; }
+  .quick-toggle-arrow, .quick-toggle-menu-button {
+    @include interactive($secondary, $foreground, $accent-active, $accent-active);
+    @include checked($primary, $primary-foreground, $primary-hover);
+    &:ltr { border-radius: 0 $radius $radius 0; }
+    &:rtl { border-radius: $radius 0 0 $radius; }
+  }
+  .quick-toggle-arrow { border-color: $border-raised; &:checked { border-color: if($mode == dark, #b5b5b5, #404040); } }
+  .quick-toggle-separator { background-color: $border-raised; }
+  &:checked .quick-toggle-separator { background-color: if($mode == dark, #b5b5b5, #404040); }
+}
+.quick-toggle-menu {
+  &, &:hover, &:active, &:focus, &:insensitive { background-color: $popover; color: $foreground; }
+  border: 1px solid $border-raised;
+  border-radius: $radius-lg;
+  .header .icon { border-radius: $radius; background-color: $secondary; color: $foreground; &.active { background-color: $primary; color: $primary-foreground; } }
+  .header .subtitle { color: $muted-foreground; }
+}
+.quick-settings .icon-button, .quick-settings-system-item .icon-button { border-radius: $radius; }
+.quick-settings-system-item .power-item, .background-apps-quick-toggle {
+  &, &:insensitive { background-color: transparent; color: $foreground; }
+}
+.background-apps-quick-toggle { &:hover, &:focus { background-color: $accent; } }
+.device-subtitle { color: $muted-foreground; }
+
+// ----------------------------------------------- calendar & notifications ---
+.datemenu-popover { border-radius: $radius-xl; }
+.message-list { border-color: $border-raised; .message-list-placeholder { color: $muted-foreground; } }
+
+.message, .events-button, .world-clocks-button, .weather-button {
+  @include interactive($card, $foreground, $accent, $accent-active);
+  border: 1px solid $border-raised;
+  border-radius: $radius-lg;
+}
+.message-view .message { border-radius: $radius-lg; }
+.message {
+  .message-header {
+    color: $muted-foreground;
+    .message-header-content .event-time { color: $muted-foreground; }
+    .message-expand-button, .message-close-button {
+      background-color: transparent;
+      color: $muted-foreground;
+      border-radius: $radius-sm;
+      &:hover, &:focus, &:active, &:active:hover { background-color: $accent-active; color: $foreground; }
+    }
+  }
+  .message-box .message-icon.message-themed-icon { background-color: $muted; border-radius: $radius; }
+}
+.message-notification-group .message-collapse-button {
+  background-color: $secondary;
+  color: $foreground;
+  &:hover, &:focus, &:active { background-color: $accent-active; color: $foreground; }
+}
+.message-list-clear-button, .message-list-controls .message-list-clear-button { @include outline; border-radius: $radius; font-weight: 500; }
+.message-list-controls .dnd-button:focus { border-color: $ring; }
+.message-media-control { @include ghost; border-radius: $radius; }
+.notification-banner {
+  background-color: $popover;
+  border: 1px solid $border-raised;
+  border-radius: $radius-lg;
+  box-shadow: 0 4px 12px 0 $shadow;
+  &:hover, &:focus { background-color: $popover; }
+}
+
+.datemenu-today-button { @include ghost; border-radius: $radius; }
+.calendar {
+  &, &:hover, &:active, &:focus { background-color: transparent; }
+  .calendar-month-header {
+    .calendar-month-label { @include ghost; color: $foreground !important; font-weight: 500; border-radius: $radius; }
+    .pager-button { @include ghost; border-radius: $radius; }
+  }
+  .calendar-day-heading { background-color: transparent; color: $muted-foreground; font-weight: 400; border-radius: $radius; }
+  .calendar-day-heading:focus { @include ring; }
+  .calendar-day {
+    @include ghost;
+    border-radius: $radius;
+    font-weight: 400;
+    &.calendar-weekend { color: $muted-foreground; }
+    &.calendar-other-month, &.calendar-other-month.calendar-weekend { color: transparentize($muted-foreground, 0.5); }
+    &:selected, &:selected:hover, &:selected:focus { background-color: $accent-active; color: $foreground; }
+    &.calendar-today, &.calendar-today:selected { @include primary; color: $primary-foreground !important; font-weight: 500; }
+  }
+  .calendar-week-number { background-color: $muted; color: $muted-foreground; border-radius: $radius-sm; }
+}
+.events-button .events-box .events-title, .events-button .events-box .events-list .event-placeholder,
+.events-button .events-box .events-list .event-box .event-time, .world-clocks-button .world-clocks-header,
+.world-clocks-button .world-clocks-grid .world-clocks-timezone,
+.weather-button .weather-box .weather-header-box .weather-header { color: $muted-foreground; }
+.world-clocks-button .world-clocks-header.no-world-clocks,
+.weather-button .weather-box .weather-header-box .weather-header.no-location { color: $foreground; }
+
+.candidate-index { color: $muted-foreground; }
+.candidate-box {
+  border-radius: $radius-sm;
+  &:hover { background-color: $accent; color: $foreground; }
+  &:selected { background-color: $primary; color: $primary-foreground; }
+}
+
+// ---------------------------------------------------------------- dialogs ---
+.modal-dialog {
+  background-color: $popover;
+  color: $foreground;
+  border-radius: $radius-xl;
+  box-shadow: inset 0 0 0 1px $border-raised;
+}
+.modal-dialog .modal-dialog-linked-button {
+  &:first-child:ltr, &:last-child:rtl { border-radius: 0 0 0 $radius-xl - 1px; }
+  &:last-child:ltr, &:first-child:rtl { border-radius: 0 0 $radius-xl - 1px 0; }
+  &:first-child:last-child { border-radius: 0 0 $radius-xl - 1px $radius-xl - 1px; }
+}
+.dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description, .run-dialog .run-dialog-description { color: $muted-foreground; }
+.prompt-dialog-error-label, .polkit-dialog-user-layout .polkit-dialog-user-root-label, .caps-lock-warning-label,
+.end-session-dialog .end-session-dialog-battery-warning, .conflicting-session-dialog-content .conflicting-session-dialog-desc-warning { color: $warning; }
+.audio-selection-device {
+  border-radius: $radius-lg;
+  &:hover, &:focus { background-color: $accent; }
+  &:active { background-color: $primary; color: $primary-foreground; }
+}
+
+// ------------------------------------------------------- osd & switchers ---
+.osd-window, .resize-popup, .workspace-switcher, .switcher-list, .screenshot-ui-panel {
+  background-color: $popover;
+  color: $foreground;
+  border: 1px solid $border-raised;
+  border-radius: $radius-xl;
+  box-shadow: 0 4px 12px 0 $shadow;
+}
+.osd-window .level {
+  -barlevel-background-color: if($mode == dark, #333333, #e5e5e5);
+  -barlevel-active-background-color: $primary;
+  -barlevel-overdrive-color: $destructive;
+}
+.osd-monitor-label { background-color: $primary; color: $primary-foreground; border-radius: $radius-lg; }
+.switcher-list {
+  .item-box {
+    background-color: transparent;
+    color: $foreground;
+    border-radius: $radius-lg;
+    &:hover, &:active { background-color: $accent; color: $foreground; }
+    &:selected, &:selected:hover, &:highlighted, &:checked { background-color: $accent-active; color: $foreground; }
+    &:focus, &:focus:hover { @include ring; background-color: $accent-active; }
+  }
+  .separator { background: $border-raised; }
+}
+.switcher-arrow { border-color: $muted-foreground; color: $muted-foreground; &:highlighted { border-color: $foreground; color: $foreground; } }
+.cycler-highlight { border-color: $ring; }
+.ws-switcher-indicator { background-color: $muted-foreground; &:active { background-color: $foreground; } }
+
+.dash-label, .window-caption, .screenshot-ui-tooltip {
+  background-color: $primary;
+  color: $primary-foreground;
+  border: none;
+  border-radius: $radius-sm;
+  font-weight: 500;
+  padding: 5px 10px;
+}
+
+// ------------------------------------------------------------- screenshot ---
+.screenshot-ui-type-button, .screenshot-ui-show-pointer-button {
+  @include ghost;
+  @include checked($accent-active, $foreground, $accent-active);
+  border-radius: $radius-lg;
+}
+.screenshot-ui-capture-button {
+  border-color: $foreground;
+  .screenshot-ui-capture-button-circle, &:active .screenshot-ui-capture-button-circle { background-color: $foreground; }
+  &:hover .screenshot-ui-capture-button-circle, &:focus .screenshot-ui-capture-button-circle { background-color: $muted-foreground; }
+  &:cast .screenshot-ui-capture-button-circle { background-color: $destructive; }
+}
+.screenshot-ui-shot-cast-container { background-color: $muted; border-radius: $radius-lg; }
+.screenshot-ui-shot-cast-button {
+  color: $muted-foreground;
+  border-radius: $radius;
+  &:hover, &:focus { background-color: transparent; color: $foreground; }
+  &:checked, &:checked:hover { background-color: $background; color: $foreground; }
+}
+.screenshot-ui-window-selector-window:hover .screenshot-ui-window-selector-window-border { border-color: #a1a1a1; }
+.screenshot-ui-window-selector-window:checked .screenshot-ui-window-selector-window-border { border-color: #fafafa; background-color: rgba(250, 250, 250, 0.12); }
+.screenshot-ui-window-selector-window:checked .screenshot-ui-window-selector-check { background-color: #fafafa; color: #171717; }
+
+// --------------------------------------------------------------- overview ---
+#overviewGroup { background-color: $overview; }
+.window-close, .screenshot-ui-close-button {
+  background-color: $primary;
+  color: $primary-foreground;
+  border-radius: $pill;
+  &:hover, &:active, &:focus { background-color: $destructive; color: $destructive-foreground; }
+}
+.workspace-background { border-radius: 20px; box-shadow: 0 4px 16px 4px $shadow; }
+
+.search-section-content { background-color: $card; color: $foreground; border: 1px solid $border-raised; border-radius: $radius-xl; }
+.search-statustext { color: $muted-foreground; }
+.search-provider-icon .list-search-provider-content .list-search-provider-details { color: $foreground; }
+.list-search-result .list-search-result-description { color: $muted-foreground; }
+.search-provider-icon, .list-search-result {
+  @include ghost;
+  border-radius: $radius;
+  &:selected, &:highlighted, &:checked, &:selected:hover, &:highlighted:hover { background-color: $accent; color: $foreground; }
+}
+
+@mixin tile {
+  @include ghost;
+  border-radius: $radius-xl;
+  @if $mode == light { &:hover, &:focus { background-color: #e5e5e5; } &:active, &:active:hover { background-color: #dadada; } }
+  &:selected, &:highlighted, &:checked { background-color: $accent-active; color: $foreground; }
+  &:drop { background-color: transparentize($ring, 0.7); box-shadow: inset 0 0 0 2px $ring; }
+}
+.overview-tile, .grid-search-result, .app-folder-dialog .overview-tile, .app-folder-dialog .grid-search-result { @include tile; }
+.app-folder {
+  @include interactive($card, $foreground, $accent, $accent-active);
+  &:drop { background-color: transparentize($ring, 0.7); box-shadow: inset 0 0 0 2px $ring; }
+  &:selected, &:highlighted, &:checked { background-color: $accent; color: $foreground; }
+}
+.app-grid-running-dot { background-color: $foreground; }
+.app-folder-dialog {
+  background-color: $popover;
+  color: $foreground;
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px $border-raised;
+}
+.page-navigation-arrow, .app-folder-dialog .page-navigation-arrow { @include ghost; > StIcon { color: $foreground; } }
+.page-indicator .page-indicator-icon { background-color: $foreground; }
+.system-action-icon { background-color: $primary; color: $primary-foreground; }
+
+#dash {
+  .dash-background { background-color: $popover; border: 1px solid $border-raised; border-radius: 18px; }
+  .dash-separator { background-color: $border-raised; }
+  .dash-item-container {
+    // The tile itself stays bare in the dash; only the icon inside reacts.
+    .show-apps, .overview-tile, .grid-search-result {
+      &, &:hover, &:focus, &:active, &:active:hover, &:selected, &:highlighted, &:checked { background-color: transparent; box-shadow: none !important; }
+      .overview-icon { background-color: transparent; color: $foreground; border-radius: $radius-lg; }
+      &:hover .overview-icon { background-color: $accent; color: $foreground; }
+      &:focus .overview-icon, &:focus .overview-icon:hover { @include ring; background-color: $accent; color: $foreground; }
+      &:active .overview-icon, &:active .overview-icon:hover, &:checked .overview-icon, &:checked .overview-icon:hover { background-color: $accent-active; color: $foreground; }
+    }
+  }
+}
+
+.workspace-thumbnails .workspace-thumbnail { background-color: $card; border-color: $border-raised; border-radius: $radius-sm; }
+.workspace-thumbnail-indicator { border-color: $ring; border-radius: $radius; }
+
+// ------------------------------------------------- accents drawn on screen ---
+.tile-preview { background-color: transparentize($ring, 0.65); border: 1px solid $ring; }
+.select-area-rubberband { background-color: transparentize($ring, 0.7); border: 1px solid $ring; }
+.ripple-pointer-location { background-color: transparentize($ring, 0.7); box-shadow: 0 0 2px 2px $ring; }
+.ripple-box { background-color: transparentize($foreground, 0.85); box-shadow: 0 0 2px 2px transparentize($foreground, 0.85); }
+.pie-timer { -pie-border-color: $ring; -pie-background-color: transparentize($ring, 0.7); }
+.magnifier-zoom-region { border-color: $ring; }
+.user-icon { background-color: $muted; color: $foreground; }
+
+// ------------------------------------------------------- on-screen keyboard ---
+#keyboard { background-color: $background; box-shadow: inset 0 1px 0 0 $border; }
+.word-suggestions { color: $foreground; StButton { @include ghost; border-radius: $radius-sm; } }
+.keyboard-key, .key-container .keyboard-key {
+  @include interactive($secondary, $foreground, $accent-active, $accent-active);
+  @include checked($primary, $primary-foreground, $primary-hover);
+  border-radius: $radius;
+}

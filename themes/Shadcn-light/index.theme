@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Shadcn-light
+Comment=A light GNOME theme in the style of shadcn/ui
+
+[X-GNOME-Metatheme]
+GtkTheme=Shadcn-light

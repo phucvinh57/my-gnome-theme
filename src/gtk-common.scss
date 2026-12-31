@@ -1,0 +1,146 @@
+// Shared helpers for the GTK 3 and GTK 4 stylesheets.
+$radius-sm: 6px;
+$radius: 8px;
+$radius-lg: 10px;
+$radius-xl: 12px;
+
+@mixin define($name, $value) {
+  @define-color #{$name} #{$value};
+}
+
+// The shadcn tokens, exposed as GTK named colours. Widget rules only ever use
+// these names, so one set of rules serves both modes.
+@mixin shadcn-palette {
+  @include define(sh_background, $background);
+  @include define(sh_foreground, $foreground);
+  @include define(sh_card, $card);
+  @include define(sh_popover, $popover);
+  @include define(sh_primary, $primary);
+  @include define(sh_primary_foreground, $primary-foreground);
+  @include define(sh_primary_hover, $primary-hover);
+  @include define(sh_secondary, $secondary);
+  @include define(sh_muted, $muted);
+  @include define(sh_muted_foreground, $muted-foreground);
+  @include define(sh_accent, $accent);
+  @include define(sh_accent_active, $accent-active);
+  @include define(sh_destructive, $destructive);
+  @include define(sh_destructive_hover, $destructive-hover);
+  @include define(sh_destructive_foreground, $destructive-foreground);
+  @include define(sh_border, $border);
+  @include define(sh_border_raised, $border-raised);
+  @include define(sh_input, $input);
+  @include define(sh_input_border, $input-border);
+  @include define(sh_ring, $ring);
+  @include define(sh_sidebar, $sidebar);
+  @include define(sh_switch_off, $switch-off);
+  @include define(sh_switch_thumb, $switch-thumb);
+  @include define(sh_success, $success);
+  @include define(sh_warning, $warning);
+  @include define(sh_shadow, $shadow);
+  @include define(sh_window_shadow, $window-shadow);
+}
+
+// Public colour names that GTK 3 and plain GTK 4 applications look up.
+@mixin gtk-palette {
+  @include define(theme_fg_color, $foreground);
+  @include define(theme_text_color, $foreground);
+  @include define(theme_bg_color, $background);
+  @include define(theme_base_color, $background);
+  @include define(theme_selected_bg_color, $primary);
+  @include define(theme_selected_fg_color, $primary-foreground);
+  @include define(insensitive_bg_color, $background);
+  @include define(insensitive_fg_color, $muted-foreground);
+  @include define(insensitive_base_color, $background);
+  @include define(theme_unfocused_fg_color, $foreground);
+  @include define(theme_unfocused_text_color, $foreground);
+  @include define(theme_unfocused_bg_color, $background);
+  @include define(theme_unfocused_base_color, $background);
+  @include define(theme_unfocused_selected_bg_color, $primary);
+  @include define(theme_unfocused_selected_fg_color, $primary-foreground);
+  @include define(unfocused_insensitive_color, $muted-foreground);
+  @include define(borders, $border);
+  @include define(unfocused_borders, $border);
+  @include define(warning_color, $warning);
+  @include define(error_color, $destructive);
+  @include define(success_color, $success);
+  @include define(content_view_bg, $background);
+  @include define(text_view_bg, $background);
+}
+
+// Public colour names of libadwaita.
+@mixin adwaita-palette {
+  @include define(accent_color, $foreground);
+  @include define(accent_bg_color, $primary);
+  @include define(accent_fg_color, $primary-foreground);
+  @include define(destructive_color, $destructive);
+  @include define(destructive_bg_color, $destructive);
+  @include define(destructive_fg_color, $destructive-foreground);
+  @include define(success_color, $success);
+  @include define(warning_color, $warning);
+  @include define(error_color, $destructive);
+  @include define(error_bg_color, $destructive);
+  @include define(error_fg_color, $destructive-foreground);
+  @include define(window_bg_color, $background);
+  @include define(window_fg_color, $foreground);
+  @include define(view_bg_color, $background);
+  @include define(view_fg_color, $foreground);
+  @include define(headerbar_bg_color, $background);
+  @include define(headerbar_fg_color, $foreground);
+  @include define(headerbar_border_color, $foreground);
+  @include define(headerbar_backdrop_color, $background);
+  @include define(headerbar_shade_color, $border);
+  @include define(headerbar_darker_shade_color, $border);
+  @include define(sidebar_bg_color, $sidebar);
+  @include define(sidebar_fg_color, $foreground);
+  @include define(sidebar_backdrop_color, $sidebar);
+  @include define(sidebar_border_color, $border);
+  @include define(secondary_sidebar_bg_color, $sidebar);
+  @include define(secondary_sidebar_fg_color, $foreground);
+  @include define(secondary_sidebar_backdrop_color, $sidebar);
+  @include define(secondary_sidebar_border_color, $border);
+  @include define(card_bg_color, $card);
+  @include define(card_fg_color, $foreground);
+  @include define(card_shade_color, $border-raised);
+  @include define(dialog_bg_color, $background);
+  @include define(dialog_fg_color, $foreground);
+  @include define(popover_bg_color, $popover);
+  @include define(popover_fg_color, $foreground);
+  @include define(thumbnail_bg_color, $card);
+  @include define(thumbnail_fg_color, $foreground);
+}
+
+$c-background: unquote("@sh_background");
+$c-foreground: unquote("@sh_foreground");
+$c-card: unquote("@sh_card");
+$c-popover: unquote("@sh_popover");
+$c-primary: unquote("@sh_primary");
+$c-primary-fg: unquote("@sh_primary_foreground");
+$c-primary-hover: unquote("@sh_primary_hover");
+$c-secondary: unquote("@sh_secondary");
+$c-muted: unquote("@sh_muted");
+$c-muted-fg: unquote("@sh_muted_foreground");
+$c-accent: unquote("@sh_accent");
+$c-accent-active: unquote("@sh_accent_active");
+$c-destructive: unquote("@sh_destructive");
+$c-destructive-hover: unquote("@sh_destructive_hover");
+$c-destructive-fg: unquote("@sh_destructive_foreground");
+$c-border: unquote("@sh_border");
+$c-border-raised: unquote("@sh_border_raised");
+$c-input: unquote("@sh_input");
+$c-input-border: unquote("@sh_input_border");
+$c-ring: unquote("@sh_ring");
+$c-sidebar: unquote("@sh_sidebar");
+$c-switch-off: unquote("@sh_switch_off");
+$c-switch-thumb: unquote("@sh_switch_thumb");
+$c-success: unquote("@sh_success");
+$c-warning: unquote("@sh_warning");
+$c-shadow: unquote("@sh_shadow");
+$c-window-shadow: unquote("@sh_window_shadow");
+
+// GTK's alpha() and mix(); the Sass built-ins of those names reject @names.
+@function fade($color, $amount) {
+  @return unquote("alpha(#{$color}, #{$amount})");
+}
+@function blend($a, $b, $amount) {
+  @return unquote("mix(#{$a}, #{$b}, #{$amount})");
+}

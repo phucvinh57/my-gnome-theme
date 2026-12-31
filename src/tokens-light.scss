@@ -1,0 +1,30 @@
+// shadcn/ui "neutral" base colour, light mode (oklch values converted to sRGB).
+$mode: light;
+$background: #ffffff;
+$foreground: #0a0a0a;
+$card: #ffffff;
+$popover: #ffffff;
+$primary: #171717;
+$primary-foreground: #fafafa;
+$primary-hover: #2e2e2e;
+$secondary: #f5f5f5;
+$muted: #f5f5f5;
+$muted-foreground: #737373;
+$accent: #f5f5f5;
+$accent-active: #e5e5e5;
+$destructive: #e7000b;
+$destructive-hover: #cf000a;
+$destructive-foreground: #ffffff;
+$border: #e5e5e5;        // on background
+$border-raised: #e5e5e5; // on popover / card
+$input: #ffffff;
+$input-border: #e5e5e5;
+$ring: #a1a1a1;
+$sidebar: #fafafa;
+$switch-off: #d4d4d4;
+$switch-thumb: #ffffff;
+$success: #15803d;
+$warning: #b45309;
+$shadow: rgba(0, 0, 0, 0.1);
+$window-shadow: rgba(0, 0, 0, 0.18);
+$overview: #f5f5f5;

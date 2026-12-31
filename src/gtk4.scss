@@ -1,0 +1,274 @@
+// Widget rules for GTK 4. Used in two places:
+//  * ~/.config/gtk-4.0/gtk.css, on top of libadwaita's own stylesheet
+//  * the theme directory, on top of GTK's default theme (after gtk4-plain.scss)
+// User CSS always beats libadwaita whatever the specificity, so selectors here
+// are kept narrow: only widgets whose every state is restyled are touched.
+
+@mixin outline-button {
+  background-color: $c-input;
+  background-image: none;
+  color: $c-foreground;
+  box-shadow: inset 0 0 0 1px $c-input-border, 0 1px 2px fade(black, 0.05);
+  &:hover { background-color: $c-accent; }
+  &:active, &.keyboard-activating { background-color: $c-accent-active; }
+  &:checked { background-color: $c-accent-active; }
+}
+
+@mixin ghost-button {
+  background-color: transparent;
+  background-image: none;
+  color: inherit;
+  box-shadow: none;
+  &:hover { background-color: fade(currentColor, 0.07); }
+  &:active, &.keyboard-activating { background-color: fade(currentColor, 0.13); }
+  &:checked { background-color: fade(currentColor, 0.1); }
+}
+
+// ---------------------------------------------------------------- buttons ---
+button.text-button,
+button.image-text-button,
+dropdown > button,
+combobox > box > button.combo {
+  border-radius: $radius;
+  font-weight: 500;
+
+  &:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd):not(.link) {
+    @include outline-button;
+  }
+}
+
+// Joined groups: only the outer corners are round, and borders overlap.
+@mixin joined($own, $child: "") {
+  .linked:not(.vertical) > #{$own}:not(:first-child)#{$child} { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
+  .linked:not(.vertical) > #{$own}:not(:last-child)#{$child} { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .linked.vertical > #{$own}:not(:first-child)#{$child} { border-top-left-radius: 0; border-top-right-radius: 0; }
+  .linked.vertical > #{$own}:not(:last-child)#{$child} { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+}
+@include joined("button");
+@include joined("entry");
+@include joined("spinbutton");
+@include joined("menubutton", " > button");
+@include joined("dropdown", " > button");
+@include joined("combobox", " > box > button.combo");
+
+splitbutton > button, splitbutton > menubutton > button { font-weight: 500; }
+
+headerbar,
+.toolbar,
+actionbar,
+searchbar,
+toast,
+calendar,
+tabbar,
+popover.menu,
+viewswitcher,
+.osd {
+  button.text-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque),
+  button.image-text-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) {
+    @include ghost-button;
+  }
+}
+
+menubutton.flat, splitbutton.flat {
+  > button.text-button, > button.image-text-button { @include ghost-button; }
+}
+
+menubutton, splitbutton {
+  &.suggested-action, &.destructive-action, &.opaque {
+    > button.text-button, > button.image-text-button {
+      background-color: transparent;
+      color: inherit;
+      box-shadow: none;
+    }
+  }
+}
+
+button.suggested-action {
+  font-weight: 500;
+  color: $c-primary-fg;
+  background-color: $c-primary;
+  background-image: none;
+  &:hover { background-color: $c-primary-hover; }
+  &:active, &:checked, &.keyboard-activating { background-color: $c-primary-hover; }
+}
+
+button.destructive-action {
+  font-weight: 500;
+  color: $c-destructive-fg;
+  background-color: $c-destructive;
+  background-image: none;
+  &:hover { background-color: $c-destructive-hover; }
+  &:active, &:checked, &.keyboard-activating { background-color: $c-destructive-hover; }
+}
+
+button.pill, button.circular { border-radius: 9999px; }
+
+windowcontrols > button {
+  > image { border-radius: $radius-sm; background-color: transparent; }
+  &:hover > image { background-color: fade(currentColor, 0.09); }
+  &:active > image { background-color: fade(currentColor, 0.16); }
+  &.close:hover > image { background-color: $c-destructive; color: $c-destructive-fg; }
+  &.close:active > image { background-color: $c-destructive-hover; color: $c-destructive-fg; }
+}
+
+// Segmented controls, after shadcn "Tabs"
+stackswitcher {
+  background-color: $c-muted;
+  border-radius: $radius-lg;
+  padding: 3px;
+  > button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd):not(.link) {
+    border-radius: $radius;
+    margin: 0;
+    min-height: 24px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    background-color: transparent;
+    color: $c-muted-fg;
+    box-shadow: none;
+    &:hover { color: $c-foreground; }
+    &:checked {
+      background-color: $c-background;
+      color: $c-foreground;
+      box-shadow: 0 1px 2px fade(black, 0.12), inset 0 0 0 1px $c-input-border;
+    }
+  }
+}
+
+// ----------------------------------------------------------------- inputs ---
+entry, spinbutton:not(.vertical) {
+  border-radius: $radius;
+  background-color: $c-input;
+  box-shadow: inset 0 0 0 1px $c-input-border, 0 1px 2px fade(black, 0.05);
+  &:focus-within {
+    outline: 3px solid fade($c-ring, 0.5);
+    outline-offset: -1px;
+    box-shadow: inset 0 0 0 1px $c-ring;
+  }
+  &.error { box-shadow: inset 0 0 0 1px $c-destructive; }
+  &.error:focus-within { outline-color: fade($c-destructive, 0.4); }
+}
+
+row.entry, row.spin {
+  text, spinbutton:not(.vertical) {
+    background-color: transparent;
+    box-shadow: none;
+    outline: none;
+  }
+}
+
+check, radio {
+  &:not(:checked):not(:indeterminate) {
+    background-color: $c-input;
+    background-image: none;
+    box-shadow: inset 0 0 0 1px fade($c-foreground, 0.3);
+    &:hover { box-shadow: inset 0 0 0 1px fade($c-foreground, 0.5); }
+  }
+  &:checked, &:indeterminate {
+    background-color: $c-primary;
+    background-image: none;
+    color: $c-primary-fg;
+    box-shadow: none;
+    &:hover { background-color: $c-primary-hover; background-image: none; }
+  }
+}
+check { border-radius: 5px; }
+
+popover.menu {
+  check, radio {
+    &, &:hover, &:checked, &:checked:hover, &:indeterminate,
+    &:not(:checked):not(:indeterminate), &:not(:checked):not(:indeterminate):hover {
+      background-color: transparent;
+      color: inherit;
+      box-shadow: none;
+    }
+  }
+}
+
+switch {
+  background-color: $c-switch-off;
+  background-image: none;
+  &:hover { background-color: $c-switch-off; background-image: none; }
+  > slider {
+    background-color: $c-switch-thumb;
+    background-image: none;
+    box-shadow: 0 1px 3px fade(black, 0.25);
+  }
+  &:checked {
+    background-color: $c-primary;
+    &:hover { background-color: $c-primary-hover; background-image: none; }
+    > slider { background-color: $c-background; }
+  }
+}
+
+scale {
+  > trough { background-color: $c-muted; }
+  > trough > highlight { background-color: $c-primary; }
+  &.marks-before, &.marks-after { > trough > slider { border-radius: 100%; } }
+  > trough > slider {
+    background-color: white;
+    background-image: none;
+    box-shadow: 0 0 0 1px fade(black, 0.25), 0 1px 3px fade(black, 0.2);
+  }
+}
+
+progressbar > trough {
+  background-color: $c-muted;
+  > progress { background-color: $c-primary; background-image: none; }
+}
+
+// --------------------------------------------------------------- surfaces ---
+.card, list.boxed-list, list.content {
+  background-color: $c-card;
+  box-shadow: 0 0 0 1px $c-border, 0 1px 2px 1px fade(black, 0.04);
+}
+
+.navigation-sidebar > row, .navigation-sidebar > child { border-radius: $radius; }
+
+row:selected { background-color: fade($c-foreground, 0.09); }
+row.activatable:selected:hover { background-color: fade($c-foreground, 0.12); }
+row.activatable:selected:active { background-color: fade($c-foreground, 0.16); }
+
+popover > contents, popover > arrow {
+  background-color: $c-popover;
+  color: $c-foreground;
+  border: 1px solid $c-border-raised;
+  background-clip: border-box;
+  box-shadow: 0 4px 12px $c-shadow, 0 1px 3px fade(black, 0.08);
+}
+popover > contents { border-radius: $radius-lg; }
+popover.menu {
+  modelbutton, listview > row, list > row { border-radius: $radius-sm; }
+  separator { background-color: $c-border-raised; }
+}
+
+tooltip, tooltip.background {
+  background-color: $c-primary;
+  color: $c-primary-fg;
+  border: none;
+  border-radius: $radius-sm;
+  box-shadow: none;
+}
+
+toast {
+  background-color: $c-popover;
+  color: $c-foreground;
+  border-radius: $radius-lg;
+  box-shadow: 0 0 0 1px $c-border-raised, 0 4px 12px $c-shadow;
+}
+
+floating-sheet > sheet { box-shadow: 0 8px 24px $c-shadow, 0 0 0 1px $c-border-raised; }
+
+banner > revealer > widget { background-color: $c-muted; color: $c-foreground; }
+
+window > .titlebar:not(.flat):not(headerbar) { box-shadow: 0 1px $c-border; }
+
+scrollbar > range > trough > slider {
+  background-color: fade($c-foreground, 0.22);
+  &:hover { background-color: fade($c-foreground, 0.38); }
+  &:active { background-color: fade($c-foreground, 0.5); }
+}
+
+selection, selection:focus-within {
+  background-color: fade($c-foreground, 0.2);
+  color: inherit;
+}

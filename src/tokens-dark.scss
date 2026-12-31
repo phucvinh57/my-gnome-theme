@@ -1,0 +1,32 @@
+// shadcn/ui "neutral" base colour, dark mode (oklch values converted to sRGB).
+// Translucent tokens (border = white/10%, input = white/15%) are flattened
+// against the surface they sit on so that every toolkit renders them alike.
+$mode: dark;
+$background: #0a0a0a;
+$foreground: #fafafa;
+$card: #171717;
+$popover: #171717;
+$primary: #e5e5e5;
+$primary-foreground: #171717;
+$primary-hover: #cfcfcf;
+$secondary: #262626;
+$muted: #262626;
+$muted-foreground: #a1a1a1;
+$accent: #262626;
+$accent-active: #333333;
+$destructive: #ff6467;
+$destructive-hover: #e85b5e;
+$destructive-foreground: #171717;
+$border: #232323;        // on background
+$border-raised: #2e2e2e; // on popover / card
+$input: #151515;
+$input-border: #2f2f2f;
+$ring: #737373;
+$sidebar: #111111;
+$switch-off: #404040;
+$switch-thumb: #fafafa;
+$success: #4ade80;
+$warning: #fbbf24;
+$shadow: rgba(0, 0, 0, 0.35);
+$window-shadow: rgba(0, 0, 0, 0.5);
+$overview: #0a0a0a;

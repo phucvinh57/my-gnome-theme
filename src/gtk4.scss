@@ -8,7 +8,7 @@
   background-color: $c-input;
   background-image: none;
   color: $c-foreground;
-  box-shadow: inset 0 0 0 1px $c-input-border, 0 1px 2px fade(black, 0.05);
+  box-shadow: none;
   &:hover { background-color: $c-accent; }
   &:active, &.keyboard-activating { background-color: $c-accent-active; }
   &:checked { background-color: $c-accent-active; }
@@ -30,7 +30,7 @@ button.image-text-button,
 dropdown > button,
 combobox > box > button.combo {
   border-radius: $radius;
-  font-weight: 500;
+  font-weight: 600;
 
   &:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd):not(.link) {
     @include outline-button;
@@ -51,7 +51,7 @@ combobox > box > button.combo {
 @include joined("dropdown", " > button");
 @include joined("combobox", " > box > button.combo");
 
-splitbutton > button, splitbutton > menubutton > button { font-weight: 500; }
+splitbutton > button, splitbutton > menubutton > button { font-weight: 600; }
 
 headerbar,
 .toolbar,
@@ -84,7 +84,7 @@ menubutton, splitbutton {
 }
 
 button.suggested-action {
-  font-weight: 500;
+  font-weight: 600;
   color: $c-primary-fg;
   background-color: $c-primary;
   background-image: none;
@@ -93,25 +93,25 @@ button.suggested-action {
 }
 
 button.destructive-action {
-  font-weight: 500;
-  color: $c-destructive-fg;
-  background-color: $c-destructive;
+  font-weight: 600;
+  color: $c-destructive;
+  background-color: fade($c-destructive, 0.13);
   background-image: none;
-  &:hover { background-color: $c-destructive-hover; }
-  &:active, &:checked, &.keyboard-activating { background-color: $c-destructive-hover; }
+  &:hover { background-color: fade($c-destructive, 0.2); }
+  &:active, &:checked, &.keyboard-activating { background-color: fade($c-destructive, 0.28); }
 }
 
 button.pill, button.circular { border-radius: 9999px; }
 
 windowcontrols > button {
-  > image { border-radius: $radius-sm; background-color: transparent; }
-  &:hover > image { background-color: fade(currentColor, 0.09); }
-  &:active > image { background-color: fade(currentColor, 0.16); }
+  > image { border-radius: 9999px; background-color: fade(currentColor, 0.09); }
+  &:hover > image { background-color: fade(currentColor, 0.15); }
+  &:active > image { background-color: fade(currentColor, 0.22); }
   &.close:hover > image { background-color: $c-destructive; color: $c-destructive-fg; }
   &.close:active > image { background-color: $c-destructive-hover; color: $c-destructive-fg; }
 }
 
-// Segmented controls, after shadcn "Tabs"
+// Segmented controls
 stackswitcher {
   background-color: $c-muted;
   border-radius: $radius-lg;
@@ -127,9 +127,9 @@ stackswitcher {
     box-shadow: none;
     &:hover { color: $c-foreground; }
     &:checked {
-      background-color: $c-background;
+      background-color: $c-raised;
       color: $c-foreground;
-      box-shadow: 0 1px 2px fade(black, 0.12), inset 0 0 0 1px $c-input-border;
+      box-shadow: 0 1px 3px fade(black, 0.14);
     }
   }
 }
@@ -138,14 +138,13 @@ stackswitcher {
 entry, spinbutton:not(.vertical) {
   border-radius: $radius;
   background-color: $c-input;
-  box-shadow: inset 0 0 0 1px $c-input-border, 0 1px 2px fade(black, 0.05);
+  box-shadow: none;
   &:focus-within {
-    outline: 3px solid fade($c-ring, 0.5);
-    outline-offset: -1px;
-    box-shadow: inset 0 0 0 1px $c-ring;
+    outline: 2px solid $c-ring;
+    outline-offset: -2px;
   }
   &.error { box-shadow: inset 0 0 0 1px $c-destructive; }
-  &.error:focus-within { outline-color: fade($c-destructive, 0.4); }
+  &.error:focus-within { outline-color: $c-destructive; }
 }
 
 row.entry, row.spin {
@@ -158,10 +157,10 @@ row.entry, row.spin {
 
 check, radio {
   &:not(:checked):not(:indeterminate) {
-    background-color: $c-input;
+    background-color: transparent;
     background-image: none;
-    box-shadow: inset 0 0 0 1px fade($c-foreground, 0.3);
-    &:hover { box-shadow: inset 0 0 0 1px fade($c-foreground, 0.5); }
+    box-shadow: inset 0 0 0 2px $c-check-border;
+    &:hover { box-shadow: inset 0 0 0 2px $c-muted-fg; }
   }
   &:checked, &:indeterminate {
     background-color: $c-primary;
@@ -171,7 +170,7 @@ check, radio {
     &:hover { background-color: $c-primary-hover; background-image: none; }
   }
 }
-check { border-radius: 5px; }
+check { border-radius: 7px; }
 
 popover.menu {
   check, radio {
@@ -196,7 +195,7 @@ switch {
   &:checked {
     background-color: $c-primary;
     &:hover { background-color: $c-primary-hover; background-image: none; }
-    > slider { background-color: $c-background; }
+    > slider { background-color: $c-switch-thumb; }
   }
 }
 
@@ -207,7 +206,7 @@ scale {
   > trough > slider {
     background-color: white;
     background-image: none;
-    box-shadow: 0 0 0 1px fade(black, 0.25), 0 1px 3px fade(black, 0.2);
+    box-shadow: 0 0 0 1px fade(black, 0.1), 0 1px 4px fade(black, 0.3);
   }
 }
 
@@ -219,14 +218,22 @@ progressbar > trough {
 // --------------------------------------------------------------- surfaces ---
 .card, list.boxed-list, list.content {
   background-color: $c-card;
-  box-shadow: 0 0 0 1px $c-border, 0 1px 2px 1px fade(black, 0.04);
+  border-radius: $radius-lg;
+  box-shadow: 0 0 0 1px fade($c-border, 0.6), 0 1px 3px fade(black, 0.05);
+}
+// The end rows paint their own hover, so they need the list's corners as well.
+list.boxed-list, list.content {
+  > row:first-child, > row.expander:first-child row.header { border-top-left-radius: $radius-lg; border-top-right-radius: $radius-lg; }
+  > row:last-child, > row.expander:not(:checked):last-child, > row.expander:not(:checked):last-child row.header,
+  > row.expander:last-child list.nested > row:last-child { border-bottom-left-radius: $radius-lg; border-bottom-right-radius: $radius-lg; }
 }
 
 .navigation-sidebar > row, .navigation-sidebar > child { border-radius: $radius; }
 
-row:selected { background-color: fade($c-foreground, 0.09); }
-row.activatable:selected:hover { background-color: fade($c-foreground, 0.12); }
-row.activatable:selected:active { background-color: fade($c-foreground, 0.16); }
+row:selected, .navigation-sidebar > row:selected, .navigation-sidebar > child:selected { background-color: $c-selected; }
+row.activatable:selected:hover { background-color: blend($c-selected, $c-primary, 0.12); }
+row.activatable:selected:active { background-color: blend($c-selected, $c-primary, 0.22); }
+gridview > child:selected, flowbox > flowboxchild:selected { background-color: $c-selected; }
 
 popover > contents, popover > arrow {
   background-color: $c-popover;
@@ -235,16 +242,16 @@ popover > contents, popover > arrow {
   background-clip: border-box;
   box-shadow: 0 4px 12px $c-shadow, 0 1px 3px fade(black, 0.08);
 }
-popover > contents { border-radius: $radius-lg; }
+popover > contents { border-radius: $radius-lg + 2px; }
 popover.menu {
   modelbutton, listview > row, list > row { border-radius: $radius-sm; }
   separator { background-color: $c-border-raised; }
 }
 
 tooltip, tooltip.background {
-  background-color: $c-primary;
-  color: $c-primary-fg;
-  border: none;
+  background-color: $c-popover;
+  color: $c-foreground;
+  border: 1px solid $c-border-raised;
   border-radius: $radius-sm;
   box-shadow: none;
 }
@@ -269,6 +276,6 @@ scrollbar > range > trough > slider {
 }
 
 selection, selection:focus-within {
-  background-color: fade($c-foreground, 0.2);
+  background-color: fade($c-primary, 0.35);
   color: inherit;
 }

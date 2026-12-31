@@ -1,0 +1,5 @@
+// Only for libadwaita, which clips its windows to their corners.
+window.csd { border-radius: $radius-xl; }
+window.csd.popup { border-radius: $radius-sm; }
+window.csd.maximized, window.csd.fullscreen, window.csd.tiled, window.csd.tiled-top,
+window.csd.tiled-left, window.csd.tiled-right, window.csd.tiled-bottom { border-radius: 0; }

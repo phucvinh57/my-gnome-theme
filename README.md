@@ -1,8 +1,9 @@
 # Shadcn GNOME theme
 
-A GNOME theme in the style of [shadcn/ui](https://ui.shadcn.com): neutral
-colours, thin borders, small radii and black-on-white (or white-on-black)
-primary buttons. Light and dark.
+A modern GNOME theme: a top bar of floating islands, panels of violet glass,
+large radii, round icons and thick sliders. Light and dark. The look follows
+[Smooth](https://github.com/fursonek/smooth), a shell for Windows 11; no code or
+artwork is taken from it.
 
 ![Light](docs/light.png)
 ![Dark](docs/dark.png)
@@ -41,6 +42,21 @@ and in and run `./install.sh` again.
 | `--uninstall` | remove everything and restore your previous settings |
 
 To update, `git pull` and run `./install.sh` again.
+
+### Real glass and a dock (optional)
+
+GNOME cannot blur what is behind a menu, nor keep the dash on the desktop, so by
+itself the theme draws its glass almost solid. Two extensions add the rest:
+
+- **[Blur my Shell](https://extensions.gnome.org/extension/3193/blur-my-shell/)**
+  (version 81 or newer) blurs behind menus. In its preferences, turn off
+  *Override background* under Popups, and the theme thins its glass by itself
+  wherever there is blur. Turn off its blur for the panel: it would draw one
+  strip behind all the islands.
+- **[Dash to Dock](https://extensions.gnome.org/extension/307/dash-to-dock/)**
+  keeps the dash on the desktop.
+
+The installer does not install or configure either of them.
 
 ### What it changes
 

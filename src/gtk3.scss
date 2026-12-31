@@ -61,7 +61,7 @@ textview border { background-color: $c-background; }
 // Item selection is the quiet "accent" surface, text selection the solid one.
 .view:selected, iconview:selected, treeview.view:selected, flowbox flowboxchild:selected,
 calendar:selected, .content-view .tile:selected {
-  &, &:focus, &:backdrop { color: $c-foreground; background-color: $c-accent; }
+  &, &:focus, &:backdrop { color: $c-foreground; background-color: $c-selected; }
 }
 iconview:selected, flowbox flowboxchild:selected { border-radius: $radius-sm; }
 label selection, entry selection, .view text selection, textview text selection, .view selection, iconview text selection {
@@ -73,7 +73,7 @@ rubberband, .rubberband, .content-view rubberband, flowbox rubberband, treeview.
 }
 
 *:link, button:link, button:visited, button:link > label, button:visited > label {
-  &, &:hover, &:active, &:visited { color: $c-foreground; }
+  &, &:hover, &:active, &:visited { color: $c-accent-text; }
 }
 infobar *:link { color: inherit; }
 
@@ -81,7 +81,7 @@ infobar *:link { color: inherit; }
 button {
   @include outline-button;
   border-radius: $radius;
-  font-weight: 500;
+  font-weight: 600;
   min-height: 26px;
 }
 button.circular { border-radius: 9999px; }
@@ -99,7 +99,7 @@ button.suggested-action, headerbar button.suggested-action, .titlebar button.sug
   @include solid-button($c-primary, $c-primary-fg, $c-primary-hover);
 }
 button.destructive-action, headerbar button.destructive-action, .titlebar button.destructive-action {
-  @include solid-button($c-destructive, $c-destructive-fg, $c-destructive-hover);
+  @include solid-button(fade($c-destructive, 0.13), $c-destructive, fade($c-destructive, 0.22));
 }
 button.suggested-action.flat { @include ghost-button($c-foreground); }
 button.destructive-action.flat { @include ghost-button($c-destructive); }
@@ -122,7 +122,7 @@ button.destructive-action.flat { @include ghost-button($c-destructive); }
   &:only-child { border-radius: $radius; }
 }
 
-// Segmented control, after shadcn "Tabs"
+// Segmented control
 headerbar stackswitcher.linked, headerbar .stack-switcher.linked { margin: 5px 0; }
 stackswitcher.linked, .stack-switcher.linked {
   background-color: $c-muted;
@@ -138,17 +138,20 @@ stackswitcher.linked, .stack-switcher.linked {
     &:hover { @include surface(transparent, $c-foreground, transparent); }
     &:backdrop { @include surface(transparent, $c-muted-fg, transparent); }
     &:checked, &:checked:hover, &:checked:backdrop {
-      @include surface($c-background, $c-foreground, $c-input-border);
+      @include surface($c-raised, $c-foreground, $c-raised);
     }
   }
 }
 
 button.titlebutton:not(.appmenu) {
-  @include ghost-button;
-  border-radius: $radius-sm;
+  &, &:backdrop { @include surface(fade($c-foreground, 0.09), $c-foreground, transparent); }
+  &:hover { @include surface(fade($c-foreground, 0.15), $c-foreground, transparent); }
+  &:active { @include surface(fade($c-foreground, 0.22), $c-foreground, transparent); }
+  border-radius: 9999px;
   min-width: 16px;
   min-height: 16px;
-  padding: 5px;
+  padding: 3px;
+  margin: 0 2px;
   &.close:hover { @include surface($c-destructive, $c-destructive-fg, transparent); }
   &.close:active { @include surface($c-destructive-hover, $c-destructive-fg, transparent); }
 }
@@ -178,19 +181,19 @@ spinbutton:not(.vertical) {
     &:hover { @include surface($c-accent, $c-foreground, $c-input-border); }
     &:active { @include surface($c-accent-active, $c-foreground, $c-input-border); }
     &:disabled { @include surface(transparent, fade($c-muted-fg, 0.4), $c-border); }
-    &:last-child { border-radius: 0 7px 7px 0; }
+    &:last-child { border-radius: 0 $radius - 1px $radius - 1px 0; }
   }
 }
 .entry-tag { background-color: $c-secondary; color: $c-foreground; border-radius: $radius-sm; }
 
 check, radio {
-  @include surface($c-input, $c-primary-fg, fade($c-foreground, 0.3));
+  @include surface(transparent, $c-primary-fg, $c-check-border);
   background-clip: border-box;
   min-height: 14px;
   min-width: 14px;
-  &:hover { @include surface($c-input, $c-primary-fg, fade($c-foreground, 0.5)); }
-  &:active { @include surface($c-accent, $c-primary-fg, fade($c-foreground, 0.5)); }
-  &:backdrop { @include surface($c-input, $c-primary-fg, fade($c-foreground, 0.3)); }
+  &:hover { @include surface(transparent, $c-primary-fg, $c-muted-fg); }
+  &:active { @include surface($c-accent, $c-primary-fg, $c-muted-fg); }
+  &:backdrop { @include surface(transparent, $c-primary-fg, $c-check-border); }
   &:disabled, &:backdrop:disabled { @include surface($c-muted, fade($c-muted-fg, 0.6), $c-border); }
   &:checked, &:indeterminate {
     &, &:backdrop { @include surface($c-primary, $c-primary-fg, $c-primary); }
@@ -198,7 +201,7 @@ check, radio {
     &:disabled, &:backdrop:disabled { @include surface(fade($c-primary, 0.4), $c-primary-fg, transparent); }
   }
 }
-check { border-radius: 4px; }
+check { border-radius: 6px; }
 menu menuitem, .menu menuitem, .context-menu menuitem, popover modelbutton.flat {
   check, radio {
     &, &:hover, &:active, &:backdrop, &:checked, &:checked:hover, &:checked:backdrop, &:indeterminate, &:indeterminate:hover {
@@ -228,7 +231,7 @@ switch {
   }
   &:hover slider { @include surface($c-switch-thumb, $c-foreground, transparent); box-shadow: 0 1px 2px fade(black, 0.25); }
   &:checked > slider, &:checked:hover > slider, &:checked:backdrop > slider, &:checked:backdrop > slider:backdrop {
-    background-color: $c-background;
+    background-color: $c-switch-thumb;
     border-color: transparent;
   }
   &:disabled slider { opacity: 0.6; }
@@ -255,14 +258,14 @@ scale.vertical.marks-before:not(.marks-after) slider, scale.vertical.marks-after
     background-image: none;
     background-color: white;
     color: $c-foreground;
-    border: 1px solid fade(black, 0.3);
+    border: 1px solid fade(black, 0.12);
     border-radius: 9999px;
     box-shadow: 0 1px 2px fade(black, 0.2);
     min-height: 16px;
     min-width: 16px;
     margin: -8px;
   }
-  &:disabled { background-color: $c-muted-fg; }
+  &:disabled { background-color: $c-switch-off; }
 }
 progressbar progress { &.left, &.right, &.top, &.bottom { border-radius: 9999px; } }
 progressbar { color: $c-muted-fg; }
@@ -351,7 +354,7 @@ popover.background, .csd popover.background {
     border: 1px solid $c-border-raised;
     border-radius: $radius-lg;
     box-shadow: 0 4px 12px $c-shadow;
-    padding: 4px;
+    padding: 6px;
   }
   separator { background-color: $c-border-raised; }
 }
@@ -363,23 +366,23 @@ modelbutton.flat, .menuitem.button.flat {
 }
 
 tooltip, tooltip.background {
-  background-color: $c-primary;
-  color: $c-primary-fg;
+  background-color: $c-popover;
+  color: $c-foreground;
   border-radius: $radius-sm;
   box-shadow: none;
   decoration { background-color: transparent; box-shadow: none; }
-  * { background-color: transparent; color: $c-primary-fg; }
+  * { background-color: transparent; color: $c-foreground; }
 }
 
 // ------------------------------------------------------------------ views ---
 list { &, &:backdrop { color: $c-foreground; background-color: $c-background; border-color: $c-border; } }
 row {
-  &:selected, &:selected:backdrop { background-color: $c-accent; color: $c-foreground; label { color: $c-foreground; } }
+  &:selected, &:selected:backdrop { background-color: $c-selected; color: $c-foreground; label { color: $c-foreground; } }
   &.activatable {
     &:hover, &.has-open-popup { background-color: fade($c-foreground, 0.04); }
     &:active { box-shadow: none; background-color: $c-accent-active; }
-    &:selected { &, &:hover, &.has-open-popup, &:active { background-color: $c-accent; box-shadow: none; } }
-    &:selected:hover { background-color: $c-accent-active; }
+    &:selected { &, &:hover, &.has-open-popup, &:active { background-color: $c-selected; box-shadow: none; } }
+    &:selected:hover { background-color: blend($c-selected, $c-primary, 0.12); }
   }
   &:selected button.flat:not(:active):not(:checked):not(:hover):not(disabled) { color: $c-foreground; }
 }
@@ -411,7 +414,7 @@ treeview.view {
 .sidebar list { background-color: transparent; }
 placessidebar, stacksidebar {
   row { border-radius: $radius; margin: 1px 6px; }
-  row:selected { &, &:backdrop, &:hover { color: $c-foreground; background-color: $c-accent-active; } }
+  row:selected { &, &:backdrop, &:hover { color: $c-foreground; background-color: $c-selected; } }
 }
 separator, separator.sidebar { &, &:backdrop { background-color: $c-border; } }
 paned > separator {
@@ -434,7 +437,7 @@ notebook {
     @each $side, $offset in (top: 0 -2px, bottom: 0 2px, left: -2px 0, right: 2px 0) {
       &.#{$side} > tabs > tab {
         &:hover { box-shadow: none; }
-        &:checked, &:checked:hover, &:checked:backdrop { box-shadow: inset #{$offset} $c-foreground; }
+        &:checked, &:checked:hover, &:checked:backdrop { box-shadow: inset #{$offset} $c-primary; }
       }
     }
     > tabs > arrow { @include ghost-button; }

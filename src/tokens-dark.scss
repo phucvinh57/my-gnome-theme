@@ -1,32 +1,49 @@
-// shadcn/ui "neutral" base colour, dark mode (oklch values converted to sRGB).
-// Translucent tokens (border = white/10%, input = white/15%) are flattened
-// against the surface they sit on so that every toolkit renders them alike.
+// Violet glass, dark mode.
 $mode: dark;
-$background: #0a0a0a;
-$foreground: #fafafa;
-$card: #171717;
-$popover: #171717;
-$primary: #e5e5e5;
-$primary-foreground: #171717;
-$primary-hover: #cfcfcf;
-$secondary: #262626;
-$muted: #262626;
-$muted-foreground: #a1a1a1;
-$accent: #262626;
-$accent-active: #333333;
-$destructive: #ff6467;
-$destructive-hover: #e85b5e;
-$destructive-foreground: #171717;
-$border: #232323;        // on background
-$border-raised: #2e2e2e; // on popover / card
-$input: #151515;
-$input-border: #2f2f2f;
-$ring: #737373;
-$sidebar: #111111;
-$switch-off: #404040;
-$switch-thumb: #fafafa;
+$background: #17151e;
+$foreground: #f6f6f8;
+$card: #24212e;
+$popover: #211e2a;
+$primary: #8b7aff;
+$primary-foreground: #101014;
+$primary-hover: #9d8eff;
+$accent-text: #b3a7ff;   // links and other accent-coloured text
+$selected: #3a3365;      // selected rows and items
+$secondary: #2f2c39;
+$muted: #2a2734;
+$muted-foreground: #b4b1c0;
+$accent: #393645;        // hover
+$accent-active: #454153; // pressed
+$destructive: #f87171;
+$destructive-hover: #fa8a8a;
+$destructive-foreground: #101014;
+$border: #2b2835;        // on background
+$border-raised: #3a3747; // on popover / card
+$input: #2f2c39;
+$input-border: #2f2c39;
+$ring: #8b7aff;
+$sidebar: #1d1a26;
+$check-border: #827e90;
+$raised: #4a4658;         // chosen segment
+$switch-off: #454153;
+$switch-thumb: #ffffff;
 $success: #4ade80;
 $warning: #fbbf24;
-$shadow: rgba(0, 0, 0, 0.35);
+$shadow: rgba(0, 0, 0, 0.4);
 $window-shadow: rgba(0, 0, 0, 0.5);
-$overview: #0a0a0a;
+
+// GNOME Shell only: layers of glass.
+$overview: #14111c;
+$glass: rgba(21, 18, 29, 0.94);
+$glass-blurred: rgba(20, 17, 28, 0.62); // when an extension blurs what is behind
+$glass-solid: #211e2a;
+$island: rgba(21, 18, 29, 0.84);
+$island-hover: rgba(58, 53, 78, 0.92);
+$island-active: rgba(74, 67, 104, 0.94);
+$rim: rgba(255, 255, 255, 0.13);
+$plate: rgba(255, 255, 255, 0.07);
+$fill: rgba(255, 255, 255, 0.09);
+$fill-hover: rgba(255, 255, 255, 0.15);
+$fill-active: rgba(255, 255, 255, 0.21);
+$tile-on: rgba(139, 122, 255, 0.32);
+$tile-on-hover: rgba(139, 122, 255, 0.42);

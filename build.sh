@@ -35,13 +35,13 @@ for mode in light dark; do
     "$tokens" gnome-shell.scss
 
   mkdir -p "$dir/gnome-shell/assets"
-  primary=$(token primary $mode) mark=$(token primary-foreground $mode) ring=$(token ring $mode)
-  input=$(token input $mode) off=$(token switch-off $mode) thumb=$(token switch-thumb $mode)
+  primary=$(token primary $mode) mark=$(token primary-foreground $mode) ring=$(token ring $mode) edge=$(token check-border $mode)
+  off=$(token switch-off $mode) thumb=$(token switch-thumb $mode)
   a=$dir/gnome-shell/assets
   asset switch-off.svg   "$off" none "$thumb" none > "$a/switch-off.svg"
-  asset switch-on.svg    "$primary" none "$(token background $mode)" none > "$a/switch-on.svg"
-  asset checkbox.svg     "$input" "$ring" none none > "$a/checkbox-off.svg"
-  asset checkbox.svg     "$input" "$ring" none "$ring" > "$a/checkbox-off-focused.svg"
+  asset switch-on.svg    "$primary" none "$thumb" none > "$a/switch-on.svg"
+  asset checkbox.svg     none "$edge" none none > "$a/checkbox-off.svg"
+  asset checkbox.svg     none "$edge" none "$ring" > "$a/checkbox-off-focused.svg"
   asset checkbox.svg     "$primary" "$primary" "$mark" none > "$a/checkbox-on.svg"
   asset checkbox.svg     "$primary" "$primary" "$mark" "$ring" > "$a/checkbox-on-focused.svg"
 
@@ -53,13 +53,13 @@ for mode in light dark; do
 
   # libadwaita: fixed to one mode, for GTK older than 4.20
   compile "$dir/libadwaita/gtk.css" "" \
-    "$tokens" gtk-common.scss '@include shadcn-palette; @include gtk-palette; @include adwaita-palette;' gtk4.scss
+    "$tokens" gtk-common.scss '@include shadcn-palette; @include gtk-palette; @include adwaita-palette;' gtk4.scss gtk4-adwaita.scss
 
   cat > "$dir/index.theme" <<EOF
 [Desktop Entry]
 Type=X-GNOME-Metatheme
 Name=Shadcn-$mode
-Comment=A $mode GNOME theme in the style of shadcn/ui
+Comment=A $mode GNOME theme with floating islands and violet glass
 
 [X-GNOME-Metatheme]
 GtkTheme=Shadcn-$mode
@@ -76,7 +76,7 @@ done
 palette='@include shadcn-palette; @include gtk-palette; @include adwaita-palette;'
 {
   echo "$banner"
-  cat src/tokens-light.scss src/gtk-common.scss <(echo "$palette") src/gtk4.scss | sass_compile
+  cat src/tokens-light.scss src/gtk-common.scss <(echo "$palette") src/gtk4.scss src/gtk4-adwaita.scss | sass_compile
   echo '@media (prefers-color-scheme: dark) {'
   cat src/tokens-dark.scss src/gtk-common.scss <(echo "$palette") | sass_compile
   echo '}'

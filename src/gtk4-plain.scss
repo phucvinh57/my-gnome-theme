@@ -8,7 +8,7 @@ window, .background { color: $c-foreground; background-color: $c-background; }
 }
 .view:selected, iconview:selected, treeview.view:selected, columnview row:selected {
   color: $c-foreground;
-  background-color: $c-accent;
+  background-color: $c-selected;
 }
 row:selected, row:selected label { color: $c-foreground; }
 
@@ -37,7 +37,7 @@ spinbutton > button, calendar button, windowcontrols > button, popover.menu butt
   &:hover { background-color: fade($c-foreground, 0.07); }
   &:active, &:checked { background-color: fade($c-foreground, 0.12); }
 }
-button.link, *:link { color: $c-foreground; }
+button.link, *:link { color: $c-accent-text; }
 
 entry, spinbutton:not(.vertical) {
   border-color: transparent;
@@ -90,7 +90,7 @@ notebook {
     @each $side, $offset in (top: 0 -2px, bottom: 0 2px, left: -2px 0, right: 2px 0) {
       &.#{$side} > tabs > tab {
         box-shadow: none;
-        &:checked, &:checked:hover { box-shadow: inset #{$offset} $c-foreground; }
+        &:checked, &:checked:hover { box-shadow: inset #{$offset} $c-primary; }
       }
     }
   }

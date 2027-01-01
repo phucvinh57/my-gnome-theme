@@ -1,0 +1,534 @@
+// Widget rules for GTK 3, layered over the Adwaita theme built into GTK 3
+// (imported at the top of the generated file). Selectors deliberately mirror
+// Adwaita's so that they win by source order rather than by brute specificity.
+
+@mixin flat-reset { background-image: none; text-shadow: none; -gtk-icon-shadow: none; }
+
+@mixin surface($bg, $fg, $edge) {
+  @include flat-reset;
+  background-color: $bg;
+  color: $fg;
+  border-color: $edge;
+  box-shadow: none;
+}
+
+@mixin outline-button {
+  @include surface($c-input, $c-foreground, $c-input-border);
+  &:hover { @include surface($c-accent, $c-foreground, $c-input-border); }
+  &:active, &:checked { @include surface($c-accent-active, $c-foreground, $c-input-border); }
+  &:disabled { @include surface($c-background, fade($c-muted-fg, 0.6), $c-border); }
+  &:disabled:active, &:disabled:checked { @include surface($c-muted, fade($c-muted-fg, 0.6), $c-border); }
+  &:backdrop { @include surface($c-input, $c-foreground, $c-input-border); }
+  &:backdrop:active, &:backdrop:checked { @include surface($c-accent-active, $c-foreground, $c-input-border); }
+  &:backdrop:disabled { @include surface($c-background, fade($c-muted-fg, 0.6), $c-border); }
+}
+
+@mixin ghost-button($fg: $c-foreground) {
+  @include surface(transparent, $fg, transparent);
+  &:hover { @include surface($c-accent, $fg, transparent); }
+  &:active, &:checked { @include surface($c-accent-active, $fg, transparent); }
+  &:disabled { @include surface(transparent, fade($c-muted-fg, 0.6), transparent); }
+  &:backdrop { @include surface(transparent, $fg, transparent); }
+  &:backdrop:active, &:backdrop:checked { @include surface($c-accent-active, $fg, transparent); }
+  &:backdrop:disabled { @include surface(transparent, fade($c-muted-fg, 0.6), transparent); }
+}
+
+@mixin solid-button($bg, $fg, $hover) {
+  @include surface($bg, $fg, $bg);
+  &:hover { @include surface($hover, $fg, $hover); }
+  &:active, &:checked { @include surface($hover, $fg, $hover); }
+  &:disabled { @include surface(fade($bg, 0.4), $fg, transparent); }
+  &:backdrop { @include surface($bg, $fg, $bg); }
+  &:backdrop:disabled { @include surface(fade($bg, 0.4), $fg, transparent); }
+}
+
+// ------------------------------------------------------------------- base ---
+* { outline-color: fade($c-ring, 0.6); outline-width: 2px; outline-style: solid; outline-offset: -3px; -gtk-outline-radius: $radius-sm; }
+
+.background, .background:backdrop { color: $c-foreground; background-color: $c-background; }
+.background:backdrop { text-shadow: none; -gtk-icon-shadow: none; }
+
+label:disabled, label:disabled:backdrop { color: fade($c-muted-fg, 0.7); }
+label.error { color: $c-destructive; }
+button label:disabled, button label:disabled:backdrop { color: inherit; }
+
+.view, iconview, .view text, iconview text, textview text {
+  &, &:backdrop { color: $c-foreground; background-color: $c-background; }
+  &:disabled { color: fade($c-muted-fg, 0.7); background-color: $c-background; }
+}
+textview border { background-color: $c-background; }
+
+// Item selection is the quiet "accent" surface, text selection the solid one.
+.view:selected, iconview:selected, treeview.view:selected, flowbox flowboxchild:selected,
+calendar:selected, .content-view .tile:selected {
+  &, &:focus, &:backdrop { color: $c-foreground; background-color: $c-selected; }
+}
+iconview:selected, flowbox flowboxchild:selected { border-radius: $radius-sm; }
+label selection, entry selection, .view text selection, textview text selection, .view selection, iconview text selection {
+  &, &:focus, &:backdrop { color: $c-primary-fg; background-color: $c-primary; }
+}
+rubberband, .rubberband, .content-view rubberband, flowbox rubberband, treeview.view rubberband {
+  border: 1px solid $c-ring;
+  background-color: fade($c-ring, 0.25);
+}
+
+*:link, button:link, button:visited, button:link > label, button:visited > label {
+  &, &:hover, &:active, &:visited { color: $c-accent-text; }
+}
+infobar *:link { color: inherit; }
+
+// ---------------------------------------------------------------- buttons ---
+button {
+  @include outline-button;
+  border-radius: $radius;
+  font-weight: 600;
+  min-height: 26px;
+}
+button.circular { border-radius: 9999px; }
+
+headerbar button, .titlebar:not(headerbar) button, toolbar button, .toolbar button, button.sidebar-button, button.flat {
+  @include ghost-button;
+}
+headerbar button.text-button:not(.flat):not(.titlebutton):not(.suggested-action):not(.destructive-action),
+.titlebar button.text-button:not(.flat):not(.titlebutton):not(.suggested-action):not(.destructive-action) {
+  @include outline-button;
+}
+.inline-toolbar toolbutton > button { @include ghost-button; border-radius: $radius-sm; }
+
+button.suggested-action, headerbar button.suggested-action, .titlebar button.suggested-action {
+  @include solid-button($c-primary, $c-primary-fg, $c-primary-hover);
+}
+button.destructive-action, headerbar button.destructive-action, .titlebar button.destructive-action {
+  @include solid-button(fade($c-destructive, 0.13), $c-destructive, fade($c-destructive, 0.22));
+}
+button.suggested-action.flat { @include ghost-button($c-foreground); }
+button.destructive-action.flat { @include ghost-button($c-destructive); }
+
+.linked:not(.vertical) > button, .linked:not(.vertical) > entry,
+.linked:not(.vertical) > combobox > box > button.combo {
+  &:first-child { border-top-left-radius: $radius; border-bottom-left-radius: $radius; }
+  &:last-child { border-top-right-radius: $radius; border-bottom-right-radius: $radius; }
+  &:only-child { border-radius: $radius; }
+}
+.linked:not(.vertical) > combobox:first-child > box > button.combo { border-radius: $radius 0 0 $radius; }
+.linked:not(.vertical) > combobox:last-child > box > button.combo { border-radius: 0 $radius $radius 0; }
+.linked:not(.vertical) > combobox:only-child > box > button.combo { border-radius: $radius; }
+.linked:not(.vertical) > button:not(:first-child):not(:last-child),
+.linked:not(.vertical) > entry:not(:first-child):not(:last-child),
+.linked:not(.vertical) > combobox:not(:first-child):not(:last-child) > box > button.combo { border-radius: 0; }
+.linked.vertical > button, .linked.vertical > entry {
+  &:first-child { border-radius: $radius $radius 0 0; }
+  &:last-child { border-radius: 0 0 $radius $radius; }
+  &:only-child { border-radius: $radius; }
+}
+
+// Segmented control
+headerbar stackswitcher.linked, headerbar .stack-switcher.linked { margin: 5px 0; }
+stackswitcher.linked, .stack-switcher.linked {
+  background-color: $c-muted;
+  border-radius: $radius-lg;
+  padding: 3px;
+  > button, > button.text-button:not(.flat):not(.titlebutton):not(.suggested-action):not(.destructive-action) {
+    @include surface(transparent, $c-muted-fg, transparent);
+    border-style: solid;
+    border-radius: $radius;
+    min-height: 20px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    &:hover { @include surface(transparent, $c-foreground, transparent); }
+    &:backdrop { @include surface(transparent, $c-muted-fg, transparent); }
+    &:checked, &:checked:hover, &:checked:backdrop {
+      @include surface($c-raised, $c-foreground, $c-raised);
+    }
+  }
+}
+
+button.titlebutton:not(.appmenu) {
+  &, &:backdrop { @include surface(fade($c-foreground, 0.09), $c-foreground, transparent); }
+  &:hover { @include surface(fade($c-foreground, 0.15), $c-foreground, transparent); }
+  &:active { @include surface(fade($c-foreground, 0.22), $c-foreground, transparent); }
+  border-radius: 9999px;
+  min-width: 16px;
+  min-height: 16px;
+  padding: 3px;
+  margin: 0 2px;
+  &.close:hover { @include surface($c-destructive, $c-destructive-fg, transparent); }
+  &.close:active { @include surface($c-destructive-hover, $c-destructive-fg, transparent); }
+}
+
+// ----------------------------------------------------------------- inputs ---
+entry, spinbutton:not(.vertical) {
+  @include surface($c-input, $c-foreground, $c-input-border);
+  border-radius: $radius;
+  caret-color: currentColor;
+  &:focus {
+    border-color: $c-ring;
+    box-shadow: inset 0 0 0 1px fade($c-ring, 0.6);
+  }
+  &:backdrop { @include surface($c-input, $c-foreground, $c-input-border); }
+  &:disabled, &:backdrop:disabled { @include surface($c-background, fade($c-muted-fg, 0.6), $c-border); }
+  image, image:backdrop { color: $c-muted-fg; }
+  image:hover { color: $c-foreground; }
+  &.error { color: $c-destructive; border-color: $c-destructive; }
+  &.warning { color: $c-warning; border-color: $c-warning; }
+  progress, progress:backdrop { border-color: $c-primary; background-color: transparent; }
+}
+spinbutton:not(.vertical) {
+  entry, entry:focus, entry:backdrop { background-color: transparent; border-color: transparent; box-shadow: none; }
+  button, button:backdrop {
+    @include surface(transparent, $c-muted-fg, $c-input-border);
+    border-radius: 0;
+    &:hover { @include surface($c-accent, $c-foreground, $c-input-border); }
+    &:active { @include surface($c-accent-active, $c-foreground, $c-input-border); }
+    &:disabled { @include surface(transparent, fade($c-muted-fg, 0.4), $c-border); }
+    &:last-child { border-radius: 0 $radius - 1px $radius - 1px 0; }
+  }
+}
+.entry-tag { background-color: $c-secondary; color: $c-foreground; border-radius: $radius-sm; }
+
+check, radio {
+  @include surface(transparent, $c-primary-fg, $c-check-border);
+  background-clip: border-box;
+  min-height: 14px;
+  min-width: 14px;
+  &:hover { @include surface(transparent, $c-primary-fg, $c-muted-fg); }
+  &:active { @include surface($c-accent, $c-primary-fg, $c-muted-fg); }
+  &:backdrop { @include surface(transparent, $c-primary-fg, $c-check-border); }
+  &:disabled, &:backdrop:disabled { @include surface($c-muted, fade($c-muted-fg, 0.6), $c-border); }
+  &:checked, &:indeterminate {
+    &, &:backdrop { @include surface($c-primary, $c-primary-fg, $c-primary); }
+    &:hover, &:active { @include surface($c-primary-hover, $c-primary-fg, $c-primary-hover); }
+    &:disabled, &:backdrop:disabled { @include surface(fade($c-primary, 0.4), $c-primary-fg, transparent); }
+  }
+}
+check { border-radius: 6px; }
+menu menuitem, .menu menuitem, .context-menu menuitem, popover modelbutton.flat {
+  check, radio {
+    &, &:hover, &:active, &:backdrop, &:checked, &:checked:hover, &:checked:backdrop, &:indeterminate, &:indeterminate:hover {
+      @include surface(transparent, $c-foreground, transparent);
+    }
+    &:disabled, &:checked:disabled, &:indeterminate:disabled { @include surface(transparent, fade($c-muted-fg, 0.6), transparent); }
+  }
+}
+popover modelbutton.flat radio, popover modelbutton.flat check {
+  &:not(:checked):not(:indeterminate) { border-color: fade($c-foreground, 0.3); }
+}
+
+switch {
+  @include surface($c-switch-off, $c-foreground, transparent);
+  border-radius: 9999px;
+  padding: 1px;
+  &:backdrop { @include surface($c-switch-off, $c-foreground, transparent); }
+  &:checked, &:checked:backdrop { @include surface($c-primary, $c-primary-fg, transparent); }
+  &:disabled, &:disabled:backdrop { @include surface($c-muted, $c-muted-fg, transparent); }
+  slider {
+    &, &:hover, &:backdrop, &:disabled {
+      @include surface($c-switch-thumb, $c-foreground, transparent);
+      min-width: 20px;
+      min-height: 20px;
+      box-shadow: 0 1px 2px fade(black, 0.25);
+    }
+  }
+  &:hover slider { @include surface($c-switch-thumb, $c-foreground, transparent); box-shadow: 0 1px 2px fade(black, 0.25); }
+  &:checked > slider, &:checked:hover > slider, &:checked:backdrop > slider, &:checked:backdrop > slider:backdrop {
+    background-color: $c-switch-thumb;
+    border-color: transparent;
+  }
+  &:disabled slider { opacity: 0.6; }
+}
+
+scale trough, scale fill, progressbar trough {
+  &, &:backdrop, &:disabled, &:backdrop:disabled {
+    background-color: $c-muted;
+    border-color: transparent;
+    border-radius: 9999px;
+  }
+}
+scale highlight, progressbar progress {
+  &, &:backdrop { background-color: $c-primary; border-color: transparent; border-radius: 9999px; }
+  &:disabled, &:backdrop:disabled { background-color: fade($c-primary, 0.4); border-color: transparent; }
+}
+scale fill, scale fill:backdrop { background-color: fade($c-primary, 0.3); }
+scale trough, scale highlight, scale fill { min-height: 4px; min-width: 4px; }
+scale slider, scale.horizontal.marks-before slider, scale.horizontal.marks-after slider,
+scale.vertical.marks-before slider, scale.vertical.marks-after slider,
+scale.horizontal.marks-before:not(.marks-after) slider, scale.horizontal.marks-after:not(.marks-before) slider,
+scale.vertical.marks-before:not(.marks-after) slider, scale.vertical.marks-after:not(.marks-before) slider {
+  &, &:hover, &:active, &:backdrop, &:disabled {
+    background-image: none;
+    background-color: white;
+    color: $c-foreground;
+    border: 1px solid fade(black, 0.12);
+    border-radius: 9999px;
+    box-shadow: 0 1px 2px fade(black, 0.2);
+    min-height: 16px;
+    min-width: 16px;
+    margin: -8px;
+  }
+  &:disabled { background-color: $c-switch-off; }
+}
+progressbar progress { &.left, &.right, &.top, &.bottom { border-radius: 9999px; } }
+progressbar { color: $c-muted-fg; }
+progressbar.horizontal trough, progressbar.horizontal progress { min-height: 6px; }
+progressbar.vertical trough, progressbar.vertical progress { min-width: 6px; }
+
+levelbar {
+  trough, trough:backdrop { @include surface(transparent, $c-foreground, transparent); padding: 0; }
+  block { border-radius: 9999px; }
+  &.horizontal block { min-height: 5px; }
+  &.vertical block { min-width: 5px; }
+  block:not(.empty), block.high { &, &:backdrop { background-color: $c-primary; border-color: $c-primary; } }
+  block.low { &, &:backdrop { background-color: $c-warning; border-color: $c-warning; } }
+  block.full { &, &:backdrop { background-color: $c-success; border-color: $c-success; } }
+  block.empty { &, &:backdrop { background-color: $c-muted; border-color: $c-muted; } }
+}
+
+// ---------------------------------------------------------------- headers ---
+headerbar, .titlebar:not(headerbar) {
+  &, &:backdrop {
+    background: $c-background;
+    color: $c-foreground;
+    border-color: $c-border;
+    box-shadow: none;
+    text-shadow: none;
+  }
+  .title { font-weight: 600; }
+  .subtitle { color: $c-muted-fg; opacity: 1; }
+  separator { background-color: $c-border; }
+}
+window.csd > .titlebar:not(headerbar) {
+  &, &:backdrop { background: none; border-color: transparent; }
+}
+.selection-mode headerbar, headerbar.selection-mode, .selection-mode.titlebar:not(headerbar), .selection-mode .titlebar:not(headerbar) {
+  &, &:backdrop {
+    background: $c-muted;
+    color: $c-foreground;
+    border-color: $c-border;
+  }
+  button { @include ghost-button; }
+  button.suggested-action { @include solid-button($c-primary, $c-primary-fg, $c-primary-hover); }
+  .selection-menu, .subtitle:link { color: $c-foreground; }
+}
+
+toolbar, .inline-toolbar, searchbar > revealer > box, .location-bar {
+  &, &:backdrop { background-color: $c-background; border-color: $c-border; box-shadow: none; }
+}
+actionbar > revealer > box { &, &:backdrop { background-color: $c-background; border-color: $c-border; } }
+
+.path-bar button, .path-bar button.text-button { border-radius: $radius-sm; }
+
+// --------------------------------------------------------- menus, popovers ---
+menubar, .menubar {
+  &, &:backdrop { background-color: $c-background; color: $c-foreground; box-shadow: inset 0 -1px $c-border; }
+  > menuitem {
+    border-radius: $radius-sm;
+    &:hover { box-shadow: none; background-color: $c-accent; color: $c-foreground; }
+    &:disabled { color: fade($c-muted-fg, 0.6); }
+  }
+}
+menu, .menu, .context-menu {
+  &, &:backdrop {
+    background-color: $c-popover;
+    color: $c-foreground;
+    border: 1px solid $c-border-raised;
+    padding: 4px;
+  }
+  separator { background-color: $c-border-raised; margin: 4px 0; }
+  menuitem {
+    border-radius: $radius-sm;
+    padding: 5px 8px;
+    &:hover { background-color: $c-accent; color: $c-foreground; }
+    &:disabled, &:disabled:backdrop { color: fade($c-muted-fg, 0.6); }
+  }
+  > arrow { &, &:hover, &:backdrop { background-color: $c-popover; border-color: $c-border-raised; } }
+}
+.csd menu, .csd .menu, .csd .context-menu {
+  &, &:backdrop { border: 1px solid $c-border-raised; border-radius: $radius; }
+}
+.csd.popup decoration { border-radius: $radius; box-shadow: 0 4px 12px $c-shadow; }
+
+popover.background, .csd popover.background {
+  &, &:backdrop {
+    background-color: $c-popover;
+    background-clip: border-box;
+    border: 1px solid $c-border-raised;
+    border-radius: $radius-lg;
+    box-shadow: 0 4px 12px $c-shadow;
+    padding: 6px;
+  }
+  separator { background-color: $c-border-raised; }
+}
+modelbutton.flat, .menuitem.button.flat {
+  &, &:backdrop { @include surface(transparent, $c-foreground, transparent); border-radius: $radius-sm; }
+  &:hover, &:selected { @include surface($c-accent, $c-foreground, transparent); }
+  &:active { @include surface($c-accent-active, $c-foreground, transparent); }
+  &:disabled { color: fade($c-muted-fg, 0.6); }
+}
+
+tooltip, tooltip.background {
+  background-color: $c-popover;
+  color: $c-foreground;
+  border-radius: $radius-sm;
+  box-shadow: none;
+  decoration { background-color: transparent; box-shadow: none; }
+  * { background-color: transparent; color: $c-foreground; }
+}
+
+// ------------------------------------------------------------------ views ---
+list { &, &:backdrop { color: $c-foreground; background-color: $c-background; border-color: $c-border; } }
+row {
+  &:selected, &:selected:backdrop { background-color: $c-selected; color: $c-foreground; label { color: $c-foreground; } }
+  &.activatable {
+    &:hover, &.has-open-popup { background-color: fade($c-foreground, 0.04); }
+    &:active { box-shadow: none; background-color: $c-accent-active; }
+    &:selected { &, &:hover, &.has-open-popup, &:active { background-color: $c-selected; box-shadow: none; } }
+    &:selected:hover { background-color: blend($c-selected, $c-primary, 0.12); }
+  }
+  &:selected button.flat:not(:active):not(:checked):not(:hover):not(disabled) { color: $c-foreground; }
+}
+
+treeview.view {
+  border-left-color: $c-border;
+  border-top-color: $c-border;
+  &:disabled { color: fade($c-muted-fg, 0.7); }
+  &.separator { color: $c-border; }
+  &.expander { color: $c-muted-fg; &:hover { color: $c-foreground; } &:selected { color: $c-foreground; } }
+  &.progressbar { &, &:selected, &:backdrop { @include flat-reset; background-color: $c-primary; color: $c-primary-fg; border-radius: 9999px; } }
+  &.trough { &, &:selected, &:backdrop { background-color: $c-muted; border-radius: 9999px; } }
+  header button {
+    &, &:hover, &:active, &:backdrop, &:disabled {
+      @include surface($c-background, $c-muted-fg, $c-border);
+      border-radius: 0;
+      min-height: 28px;
+    }
+    &:hover { color: $c-foreground; }
+  }
+  check:selected, radio:selected { &, &:focus { @include surface($c-input, $c-primary-fg, fade($c-foreground, 0.3)); } }
+  check:checked:selected, radio:checked:selected { &, &:focus { @include surface($c-primary, $c-primary-fg, $c-primary); } }
+}
+
+.sidebar, .sidebar:backdrop, stacksidebar.sidebar:dir(ltr) list, stacksidebar.sidebar:dir(rtl) list {
+  background-color: $c-sidebar;
+  border-color: $c-border;
+}
+.sidebar list { background-color: transparent; }
+placessidebar, stacksidebar {
+  row { border-radius: $radius; margin: 1px 6px; }
+  row:selected { &, &:backdrop, &:hover { color: $c-foreground; background-color: $c-selected; } }
+}
+separator, separator.sidebar { &, &:backdrop { background-color: $c-border; } }
+paned > separator {
+  &, &:backdrop { background-image: image($c-border); }
+  &.wide { &, &:backdrop { background-color: $c-background; background-image: image($c-border), image($c-border); } }
+}
+
+frame > border, .frame { &, &:backdrop { border-color: $c-border; } }
+frame > border:not(.flat) { border-radius: $radius; }
+
+notebook {
+  &, &:backdrop { background-color: $c-background; }
+  > header {
+    &, &:backdrop { background-color: $c-background; border-color: $c-border; }
+    tab {
+      &, &:backdrop { color: $c-muted-fg; background-color: transparent; border-color: transparent; font-weight: 500; }
+      &:hover, &.reorderable-page:hover { color: $c-foreground; background-color: fade($c-foreground, 0.04); border-color: transparent; }
+      &:checked, &.reorderable-page:checked { &, &:hover, &:backdrop { color: $c-foreground; background-color: transparent; border-color: transparent; } }
+    }
+    @each $side, $offset in (top: 0 -2px, bottom: 0 2px, left: -2px 0, right: 2px 0) {
+      &.#{$side} > tabs > tab {
+        &:hover { box-shadow: none; }
+        &:checked, &:checked:hover, &:checked:backdrop { box-shadow: inset #{$offset} $c-primary; }
+      }
+    }
+    > tabs > arrow { @include ghost-button; }
+  }
+  > stack:not(:only-child) { &, &:backdrop { background-color: $c-background; } }
+}
+
+scrollbar {
+  &, &:backdrop { background-color: transparent; border-color: transparent; }
+  slider { &, &:backdrop { background-color: fade($c-foreground, 0.22); } }
+  slider:hover { background-color: fade($c-foreground, 0.38); }
+  slider:hover:active { background-color: fade($c-foreground, 0.5); }
+  button { @include ghost-button($c-muted-fg); }
+  &.overlay-indicator:not(.dragging):not(.hovering) {
+    slider { background-color: fade($c-foreground, 0.35); border-color: transparent; }
+    button { background-color: transparent; border-color: transparent; }
+  }
+  &.overlay-indicator.dragging, &.overlay-indicator.hovering { background-color: fade($c-background, 0.8); }
+}
+treeview ~ scrollbar.vertical { border-top-color: $c-border; }
+scrolledwindow {
+  junction { &, &:backdrop { background-color: $c-background; border-image: none; } }
+  @each $side in top, bottom, left, right {
+    overshoot.#{$side} { &, &:backdrop { background-image: none; box-shadow: none; } }
+  }
+}
+
+calendar {
+  &, &:backdrop { color: $c-foreground; background-color: $c-background; border-color: $c-border; }
+  &:selected { &, &:backdrop { background-color: $c-primary; color: $c-primary-fg; border-radius: $radius-sm; } }
+  &.header { border-color: $c-border; }
+  &.highlight, &.button { color: $c-muted-fg; }
+  &.button:hover { color: $c-foreground; }
+}
+expander title > arrow { &, &:backdrop { color: $c-muted-fg; } &:hover { color: $c-foreground; } }
+
+infobar {
+  > revealer > box, &:backdrop > revealer > box {
+    background-color: $c-muted;
+    color: $c-foreground;
+    border-bottom: 1px solid $c-border;
+    label, label:backdrop { color: $c-foreground; }
+  }
+  &.info, &.question, &.warning, &.error {
+    > revealer > box, &:backdrop > revealer > box, &.action:hover > revealer > box { background-color: $c-muted; color: $c-foreground; }
+    button { @include outline-button; }
+    label:backdrop, label, *:link { color: $c-foreground; }
+    selection { background-color: $c-primary; }
+  }
+  &.warning > revealer > box, &.warning:backdrop > revealer > box { background-color: blend($c-background, $c-warning, 0.14); }
+  &.error > revealer > box, &.error:backdrop > revealer > box { background-color: blend($c-background, $c-destructive, 0.16); }
+}
+
+.app-notification, .app-notification.frame {
+  &, &:backdrop {
+    @include surface($c-popover, $c-foreground, $c-border-raised);
+    border: 1px solid $c-border-raised;
+    border-radius: $radius-lg;
+    margin: 8px;
+    box-shadow: 0 2px 6px $c-shadow;
+  }
+}
+
+.keycap { @include surface($c-muted, $c-foreground, $c-border); border-radius: $radius-sm; }
+
+// ---------------------------------------------------------------- windows ---
+decoration {
+  border-radius: $radius-xl $radius-xl 0 0;
+  box-shadow: 0 8px 24px $c-window-shadow, 0 0 0 1px $c-border;
+  margin: 10px;
+  &:backdrop { box-shadow: 0 4px 14px $c-window-shadow, 0 0 0 1px $c-border; }
+}
+.csd.popup decoration, tooltip.csd decoration, tooltip decoration { margin: 0; }
+tooltip.csd decoration { border-radius: $radius-sm; box-shadow: none; }
+.csd.popup decoration { box-shadow: 0 2px 8px $c-shadow; margin: 8px; }
+.maximized, .fullscreen, .tiled, .tiled-top, .tiled-right, .tiled-bottom, .tiled-left {
+  decoration { border-radius: 0; }
+}
+.solid-csd decoration { margin: 0; padding: 4px; background-color: $c-border; border: solid 1px $c-border; border-radius: 0; box-shadow: inset 0 0 0 1px $c-border; }
+messagedialog.csd decoration, dialog.csd.message decoration { border-radius: $radius-xl; }
+
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-left):not(.tiled-right):not(.tiled-bottom) {
+  > headerbar.titlebar, > .titlebar { border-top-left-radius: $radius-xl; border-top-right-radius: $radius-xl; }
+}
+messagedialog {
+  .titlebar { background-color: $c-background; }
+  &.csd .dialog-action-area button {
+    border-color: $c-border;
+    &:first-child { border-bottom-left-radius: $radius-xl; }
+    &:last-child { border-bottom-right-radius: $radius-xl; }
+  }
+  &.csd.background { border-bottom-left-radius: $radius-xl; border-bottom-right-radius: $radius-xl; }
+}
+filechooser { .dialog-action-box, #pathbarbox { &, &:backdrop { border-color: $c-border; } } }

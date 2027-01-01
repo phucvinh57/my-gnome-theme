@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Shadcn-dark
+Comment=A dark GNOME theme with floating islands and violet glass
+
+[X-GNOME-Metatheme]
+GtkTheme=Shadcn-dark

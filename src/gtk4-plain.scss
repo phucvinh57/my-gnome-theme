@@ -1,0 +1,119 @@
+// Applications that use GTK 4 without libadwaita get GTK's default theme, which
+// is bevelled. Flatten it so the shared rules in gtk4.scss can draw on top.
+window, .background { color: $c-foreground; background-color: $c-background; }
+
+.view, iconview, textview > text, listview, list, columnview, treeview.view, gridview {
+  color: $c-foreground;
+  background-color: $c-background;
+}
+.view:selected, iconview:selected, treeview.view:selected, columnview row:selected {
+  color: $c-foreground;
+  background-color: $c-selected;
+}
+row:selected, row:selected label { color: $c-foreground; }
+
+headerbar, .titlebar:not(headerbar) {
+  background: $c-background;
+  border-color: $c-border;
+  box-shadow: none;
+}
+
+button:not(.color) {
+  border-color: transparent;
+  background-clip: padding-box;
+  background-image: none;
+  background-color: $c-secondary;
+  color: $c-foreground;
+  box-shadow: none;
+  text-shadow: none;
+  border-radius: $radius;
+  &:hover { background-color: $c-accent-active; }
+  &:active, &:checked { background-color: $c-accent-active; }
+  &:disabled { background-color: $c-muted; color: fade($c-muted-fg, 0.7); }
+}
+button.flat, headerbar button:not(.suggested-action):not(.destructive-action), .toolbar button,
+spinbutton > button, calendar button, windowcontrols > button, popover.menu button, notebook button {
+  background-color: transparent;
+  &:hover { background-color: fade($c-foreground, 0.07); }
+  &:active, &:checked { background-color: fade($c-foreground, 0.12); }
+}
+button.link, *:link { color: $c-accent-text; }
+
+entry, spinbutton:not(.vertical) {
+  border-color: transparent;
+  color: $c-foreground;
+  background-clip: padding-box;
+}
+check, radio, switch, switch > slider, scale > trough, scale > trough > highlight, scale > trough > slider,
+progressbar > trough, progressbar > trough > progress {
+  border-color: transparent;
+}
+scale > trough, scale > trough > highlight, progressbar > trough, progressbar > trough > progress {
+  border-radius: 9999px;
+}
+
+check, radio {
+  background-clip: border-box;
+  background-image: none;
+  &:checked, &:indeterminate { &, &:hover, &:active, &:disabled { border-color: $c-primary; } }
+}
+// The default theme swaps in pointed bitmaps for sliders with marks.
+scale > trough > slider,
+scale.horizontal.marks-before:not(.marks-after) > trough > slider,
+scale.horizontal.marks-after:not(.marks-before) > trough > slider,
+scale.vertical.marks-before:not(.marks-after) > trough > slider,
+scale.vertical.marks-after:not(.marks-before) > trough > slider {
+  &, &:hover, &:active, &:disabled {
+    background-color: white;
+    min-width: 16px;
+    min-height: 16px;
+    margin: -8px;
+    border-radius: 9999px;
+    background-image: none;
+  }
+}
+
+popover.background { background-color: transparent; border: none; box-shadow: none; }
+popover.menu modelbutton:hover, popover.menu modelbutton:selected { background-color: $c-accent; }
+
+.sidebar, stacksidebar, placessidebar { background-color: $c-sidebar; border-color: $c-border; }
+.frame, frame { border-color: $c-border; border-radius: $radius-lg; }
+separator { background-color: $c-border; }
+paned > separator { background-image: none; background-color: $c-border; }
+
+notebook {
+  > header {
+    background-color: $c-background;
+    border-color: $c-border;
+    > tabs > tab { color: $c-muted-fg; }
+    > tabs > tab:hover, > tabs > tab:checked { color: $c-foreground; background-color: transparent; }
+    @each $side, $offset in (top: 0 -2px, bottom: 0 2px, left: -2px 0, right: 2px 0) {
+      &.#{$side} > tabs > tab {
+        box-shadow: none;
+        &:checked, &:checked:hover { box-shadow: inset #{$offset} $c-primary; }
+      }
+    }
+  }
+  > stack, > stack:not(:only-child) { background-color: $c-background; }
+}
+
+treeview.view > header > button, columnview > header > button, columnview.view > header > button {
+  &, &:hover, &:active { background-color: $c-background; border-color: $c-border; color: $c-muted-fg; }
+  &:hover { color: $c-foreground; }
+}
+
+calendar { color: $c-foreground; background-color: $c-background; border-color: $c-border; }
+calendar > grid > label:selected, calendar > grid > label.day-number:selected {
+  background-color: $c-primary;
+  color: $c-primary-fg;
+  border-radius: $radius-sm;
+}
+
+levelbar > trough {
+  background-color: transparent;
+  border-color: transparent;
+  > block.filled { background-color: $c-primary; border-color: $c-primary; }
+  > block.empty { background-color: $c-muted; border-color: $c-muted; }
+}
+
+scrollbar { background-color: transparent; border-color: transparent; }

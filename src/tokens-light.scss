@@ -1,0 +1,49 @@
+// Violet glass, light mode.
+$mode: light;
+$background: #f6f4fb;
+$foreground: #16161a;
+$card: #ffffff;
+$popover: #fbfaff;
+$primary: #6f50ea;
+$primary-foreground: #ffffff;
+$primary-hover: #6040dc;
+$accent-text: #5a3bd6;   // links and other accent-coloured text
+$selected: #dcd4f7;      // selected rows and items
+$secondary: #e8e4f2;
+$muted: #e8e4f2;
+$muted-foreground: #5c5768;
+$accent: #dfd9ee;        // hover
+$accent-active: #d2cae8; // pressed
+$destructive: #c01c28;
+$destructive-hover: #a81823;
+$destructive-foreground: #ffffff;
+$border: #e3deef;        // on background
+$border-raised: #dcd6ea; // on popover / card
+$input: #e8e4f2;
+$input-border: #e8e4f2;
+$ring: #6f50ea;
+$sidebar: #eeebf6;
+$check-border: #847e95;
+$raised: #ffffff;         // chosen segment
+$switch-off: #c6bfd8;
+$switch-thumb: #ffffff;
+$success: #137a3a;
+$warning: #a14a08;
+$shadow: rgba(50, 35, 90, 0.18);
+$window-shadow: rgba(50, 35, 90, 0.28);
+
+// GNOME Shell only: layers of glass.
+$overview: #e6e0f2;
+$glass: rgba(246, 244, 252, 0.96);
+$glass-blurred: rgba(244, 241, 251, 0.72); // when an extension blurs what is behind
+$glass-solid: #fbfaff;
+$island: rgba(246, 244, 252, 0.88);
+$island-hover: rgba(255, 255, 255, 0.96);
+$island-active: rgba(220, 212, 247, 0.96);
+$rim: rgba(50, 35, 90, 0.12);
+$plate: rgba(255, 255, 255, 0.72);
+$fill: rgba(50, 35, 90, 0.08);
+$fill-hover: rgba(50, 35, 90, 0.13);
+$fill-active: rgba(50, 35, 90, 0.19);
+$tile-on: rgba(111, 80, 234, 0.17);
+$tile-on-hover: rgba(111, 80, 234, 0.25);
